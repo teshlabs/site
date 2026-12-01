@@ -1,0 +1,38 @@
+/*
+  Fallback faces for the self-hosted web fonts.
+
+  While Familjen Grotesk and JetBrains Mono load, the browser draws text in a
+  local system font. These rules stretch and re-space that system font so its
+  line boxes and character widths match the web font, which means the text
+  does not reflow (no layout shift) when the real font arrives. The numbers
+  were measured from the Fontsource files against Arial / Courier New metrics.
+*/
+@font-face {
+  font-family: 'Familjen Grotesk Fallback';
+  src: local('Arial');
+  font-weight: 400;
+  size-adjust: 91.59%;
+  ascent-override: 111.92%;
+  descent-override: 24.57%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Familjen Grotesk Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600;
+  size-adjust: 90.11%;
+  ascent-override: 113.74%;
+  descent-override: 24.97%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT');
+  font-weight: 400;
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
