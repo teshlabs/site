@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Todo from '../../components/Todo.astro';
+
+// One static page per markdown file in src/content/projects/.
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const ref = String(entry.data.order).padStart(2, '0');
+---
+
+<BaseLayout title={entry.data.title}>
+  <div class="wrap">
+    <header class="page-head">
+      <nav aria-label="Breadcrumb" class="label">
+        <a href="/projects/">Projects</a>
+      </nav>
+      <h1>{entry.data.title}</h1>
+      <dl class="meta">
+        <div>
+          <dt class="label">REF</dt>
+          <dd>{ref}</dd>
+        </div>
+        <div>
+          <dt class="label">STATUS</dt>
+          <dd>
+            {entry.data.status ? entry.data.status.replace('-', ' ') : <Todo inline />}
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="body" aria-label="Description">
+      <div class="prose">
+        {entry.data.summary && <p>{entry.data.summary}</p>}
+        <Content />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .body {
+    padding-block: var(--s-4) var(--s-12);
+  }
+
+  .meta {
+    max-width: 32rem;
+  }
+</style>

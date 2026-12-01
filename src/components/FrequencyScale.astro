@@ -1,0 +1,102 @@
+---
+/*
+  FIG. 01: a static logarithmic frequency ruler, 20 Hz to 20 kHz (the range of
+  human hearing). It is a measuring-instrument motif, not data about any
+  project, and it does not move. Built from positioned HTML rather than SVG so
+  the labels stay a fixed, readable size on a phone instead of shrinking with
+  the drawing.
+*/
+const MIN = 20;
+const MAX = 20000;
+
+// Position along the ruler as a percentage. Equal distances are equal ratios,
+// which is how pitch is heard, so 100 Hz sits a third of the way along.
+const position = (hz: number) => (Math.log10(hz / MIN) / Math.log10(MAX / MIN)) * 100;
+
+// A tick at every 1x..9x step of each decade that falls inside the range.
+const ticks: number[] = [];
+for (const decade of [10, 100, 1000, 10000]) {
+  for (let step = 1; step <= 9; step++) {
+    const hz = decade * step;
+    if (hz >= MIN && hz <= MAX) ticks.push(hz);
+  }
+}
+
+// Taller ticks carry the labels. "10k" is dropped on narrow screens because it
+// would touch "20k" on a 360px phone; see the .hide-narrow rule below.
+const majors = [
+  { hz: 20, label: '20', edge: 'start' },
+  { hz: 100, label: '100', edge: 'mid' },
+  { hz: 1000, label: '1k', edge: 'mid' },
+  { hz: 10000, label: '10k', edge: 'mid', narrowHidden: true },
+  { hz: 20000, label: '20k', edge: 'end' },
+] as const;
+const majorSet = new Set<number>(majors.map((m) => m.hz));
+---
+
+<div class="scale" role="img" aria-label="Logarithmic frequency scale from 20 hertz to 20 kilohertz">
+  {
+    ticks.map((hz) => (
+      <span
+        class:list={['scale__tick', { 'scale__tick--major': majorSet.has(hz) }]}
+        style={`left:${position(hz).toFixed(3)}%`}
+      />
+    ))
+  }
+  {
+    majors.map((m) => (
+      <span
+        class:list={[
+          'scale__label',
+          'label',
+          `scale__label--${m.edge}`,
+          { 'hide-narrow': 'narrowHidden' in m },
+        ]}
+        style={`left:${position(m.hz).toFixed(3)}%`}
+      >
+        {m.label}
+      </span>
+    ))
+  }
+</div>
+
+<style>
+  .scale {
+    position: relative;
+    height: var(--s-6);
+    border-top: 1px solid var(--fg-dim);
+  }
+
+  .scale__tick {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: var(--s-1);
+    background: var(--fg-dim);
+  }
+
+  .scale__tick--major {
+    height: var(--s-2);
+    background: var(--fg);
+  }
+
+  .scale__label {
+    position: absolute;
+    top: var(--s-3);
+    white-space: nowrap;
+  }
+
+  .scale__label--mid {
+    transform: translateX(-50%);
+  }
+
+  .scale__label--end {
+    transform: translateX(-100%);
+  }
+
+  @media (max-width: 29.99rem) {
+    .hide-narrow {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Todo from '../components/Todo.astro';
+import { areas } from '../data/areas';
+---
+
+<BaseLayout title="Research">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Research</h1>
+      <Todo>Write the Research page intro, or delete this line.</Todo>
+    </header>
+
+    {
+      areas.map((area, index) => (
+        <Section number={String(index + 1).padStart(2, '0')} title={area.title} id={area.slug}>
+          <Todo>Write the {area.title} section.</Todo>
+        </Section>
+      ))
+    }
+  </div>
+</BaseLayout>

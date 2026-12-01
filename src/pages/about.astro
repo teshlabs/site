@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Todo from '../components/Todo.astro';
+---
+
+<BaseLayout title="About">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>About</h1>
+    </header>
+
+    <Section number="01" title="Background" id="background">
+      <Todo>Write the About text in your own words.</Todo>
+    </Section>
+
+    <Section number="02" title="Contact" id="contact">
+      <Todo>Add the contact details you want public.</Todo>
+    </Section>
+  </div>
+</BaseLayout>
