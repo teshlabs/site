@@ -1,21 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
-import Todo from '../components/Todo.astro';
 import { areas } from '../data/areas';
 ---
 
-<BaseLayout title="Research">
+<BaseLayout
+  title="Research"
+  description="Tesh Labs research areas: spatial audio, AR/VR sound, hearing health and audio DSP."
+>
   <div class="wrap">
     <header class="page-head">
       <h1>Research</h1>
-      <Todo>Write the Research page intro, or delete this line.</Todo>
+      <p class="measure">The areas I work in. Some already have work out, some are still reading and notes.</p>
     </header>
 
     {
       areas.map((area, index) => (
         <Section number={String(index + 1).padStart(2, '0')} title={area.title} id={area.slug}>
-          <Todo>Write the {area.title} section.</Todo>
+          <p class="measure">{area.body}</p>
         </Section>
       ))
     }
