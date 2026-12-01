@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Todo from '../../components/Todo.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Projects">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Projects</h1>
+      <Todo>Write the Projects page intro, or delete this line.</Todo>
+    </header>
+    <ul>
+      {projects.map((entry) => <ProjectRow entry={entry} showSummary />)}
+    </ul>
+  </div>
+</BaseLayout>

@@ -1,0 +1,126 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Todo from '../components/Todo.astro';
+import FrequencyScale from '../components/FrequencyScale.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import { areas } from '../data/areas';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="home-title">
+      <h1 id="home-title" class="hero__title">
+        <span>Tesh</span>
+        <span>Labs</span>
+      </h1>
+      <div class="hero__statement">
+        <Todo>Write the lab statement: what Tesh Labs is, in one or two sentences.</Todo>
+      </div>
+      <figure class="hero__figure">
+        <FrequencyScale />
+        <figcaption class="hero__caption">
+          <span class="label">FIG. 01</span>
+          <Todo>Write the figure caption, or remove this figure.</Todo>
+        </figcaption>
+      </figure>
+    </section>
+
+    <Section number="01" title="Research areas" id="areas">
+      <ul class="areas">
+        {
+          areas.map((area) => (
+            <li class="areas__item">
+              <a class="areas__link" href={`/research/#${area.slug}`}>
+                {area.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
+
+    <Section number="02" title="Projects" id="projects">
+      <ul class="project-list">
+        {projects.map((entry) => <ProjectRow entry={entry} />)}
+      </ul>
+    </Section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--s-8) var(--s-8);
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  /* The display size is the design: two stacked words, flush left. */
+  .hero__title {
+    font-size: var(--text-display);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+  }
+
+  .hero__title span {
+    display: block;
+  }
+
+  .hero__figure {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .hero__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-2);
+  }
+
+  .areas__item {
+    border-top: 1px solid var(--rule);
+  }
+
+  .areas__item:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .areas__link {
+    display: flex;
+    align-items: center;
+    min-height: var(--s-8);
+    font-size: var(--text-h2);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .areas__link:hover {
+    color: var(--accent);
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      padding-block: var(--s-12) var(--s-12);
+    }
+
+    .hero__title {
+      grid-column: 1 / -1;
+    }
+
+    .hero__statement {
+      grid-column: 4 / span 6;
+    }
+
+    .hero__figure {
+      grid-column: 1 / -1;
+      margin-top: var(--s-4);
+    }
+  }
+</style>

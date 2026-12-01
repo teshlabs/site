@@ -81,6 +81,13 @@
   .section__body {
     grid-column: 4 / -1;
   }
+
+  /* The section's own hairline already sits above the list on wide screens,
+     so the first row drops its top rule to avoid a doubled line. */
+  .section__body .row:first-child,
+  .section__body .areas__item:first-child {
+    border-top: 0;
+  }
 }
 
 /* Key/value list, e.g. REF and STATUS. Hairline between rows. */
