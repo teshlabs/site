@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
-import Todo from '../components/Todo.astro';
 import FrequencyScale from '../components/FrequencyScale.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import { areas } from '../data/areas';
@@ -10,7 +9,7 @@ import { areas } from '../data/areas';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout>
+<BaseLayout description="Tesh Labs is an audio lab in Lagos working on spatial audio, listening and hearing health.">
   <div class="wrap">
     <section class="hero" aria-labelledby="home-title">
       <h1 id="home-title" class="hero__title">
@@ -18,13 +17,13 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         <span>Labs</span>
       </h1>
       <div class="hero__statement">
-        <Todo>Write the lab statement: what Tesh Labs is, in one or two sentences.</Todo>
+        <p>Tesh Labs is my audio lab in Lagos. I build software that changes how music is heard, test it with real listeners, and publish what works and what doesn't. Hardware comes later.</p>
       </div>
       <figure class="hero__figure">
         <FrequencyScale />
         <figcaption class="hero__caption">
           <span class="label">FIG. 01</span>
-          <Todo>Write the figure caption, or remove this figure.</Todo>
+          <span>The range of human hearing, 20 Hz to 20 kHz, on a log scale. Everything here happens inside it.</span>
         </figcaption>
       </figure>
     </section>
