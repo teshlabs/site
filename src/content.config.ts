@@ -20,6 +20,9 @@ const projects = defineCollection({
     status: z.enum(['concept', 'in-progress', 'released', 'archived']).optional(),
     // One-line description for index lists. Unset renders as a TODO marker.
     summary: z.string().optional(),
+    // Optional outbound links, shown on the project page in this order.
+    // The label is the link text exactly as written; the url must be absolute.
+    links: z.array(z.object({ label: z.string(), url: z.url() })).optional(),
   }),
 });
 

@@ -33,6 +33,17 @@ const ref = String(entry.data.order).padStart(2, '0');
           </dd>
         </div>
       </dl>
+      {
+        entry.data.links && (
+          <ul class="links">
+            {entry.data.links.map((link) => (
+              <li>
+                <a href={link.url}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </header>
 
     <section class="body" aria-label="Description">
@@ -51,5 +62,26 @@ const ref = String(entry.data.order).padStart(2, '0');
 
   .meta {
     max-width: 32rem;
+  }
+
+  /* Plain mono links, the same voice as the labels but full strength and
+     underlined so they read as links. The accent shows on hover and focus
+     only, through the global a:hover and :focus-visible rules. */
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+  }
+
+  .links a {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    /* 48px tall hit area without changing how the text looks. */
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--s-6);
   }
 </style>
