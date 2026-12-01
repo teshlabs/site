@@ -1,0 +1,130 @@
+/*
+  Page frame and shared patterns: the wrapper, numbered sections, mono labels,
+  key/value lists and the hairline index rows. Mobile first; the 12-column
+  grid only appears from 768px up.
+*/
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Mono label: the "FIG. 01", "REF", "STATUS" voice of the site. */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--lh-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+/* Page heading block used by Projects, Research and About. */
+.page-head {
+  padding-block: var(--s-6) var(--s-6);
+}
+
+.page-head h1 {
+  font-size: var(--text-title);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.page-head > * + * {
+  margin-top: var(--s-3);
+}
+
+/*
+  Numbered section. A hairline sits on top; the number and title are the
+  "margin note" and the content is the main column. On wide screens the
+  note takes 3 of 12 columns and the content the remaining 9, which gives the
+  asymmetric, left-weighted grid.
+*/
+.section {
+  display: grid;
+  gap: var(--s-3);
+  padding-block: var(--s-4) var(--s-8);
+  border-top: 1px solid var(--rule);
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+
+.section__title {
+  font-size: var(--text-h3);
+  line-height: var(--s-3);
+}
+
+@media (min-width: 48rem) {
+  .section {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-block: var(--s-4) var(--s-12);
+  }
+
+  .section__head {
+    grid-column: 1 / span 3;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-1);
+  }
+
+  .section__body {
+    grid-column: 4 / -1;
+  }
+}
+
+/* Key/value list, e.g. REF and STATUS. Hairline between rows. */
+.meta {
+  display: grid;
+}
+
+.meta > div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--s-2);
+  align-items: baseline;
+  padding-block: var(--s-1);
+  border-top: 1px solid var(--rule);
+}
+
+.meta > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.meta dd {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--lh-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Running text. Headings inside content files inherit the site scale. */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: var(--s-3);
+}
+
+.prose h2 {
+  font-size: var(--text-h3);
+  line-height: var(--s-3);
+  margin-top: var(--s-6);
+}
+
+.prose ul {
+  list-style: disc;
+  padding-left: var(--s-3);
+}

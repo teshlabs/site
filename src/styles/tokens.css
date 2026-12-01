@@ -1,0 +1,68 @@
+/*
+  Design tokens. Every colour, space and type size used on the site comes
+  from here, so a visual change is a change to this one file.
+*/
+:root {
+  color-scheme: dark;
+
+  /* Colour. Orange is the only accent and is reserved for things that are
+     live or interactive (hover, focus, selection). Never use it as decoration. */
+  --bg: #0e0e0c;
+  --fg: #e8e6e1;
+  --fg-dim: #a8a59d; /* 7.8:1 on --bg, safe for small text */
+  --accent: #ff5a1f; /* 6.2:1 on --bg */
+  --rule: #34332f; /* hairlines between sections and rows */
+  --rule-strong: #5a5851; /* hairlines that must stay visible, e.g. TODO markers */
+
+  /* Spacing: a strict 8px scale. Expressed in rem so it follows the reader's
+     browser font size, but 1 unit is 8px at the default. */
+  --s-1: 0.5rem; /* 8 */
+  --s-2: 1rem; /* 16 */
+  --s-3: 1.5rem; /* 24 */
+  --s-4: 2rem; /* 32 */
+  --s-5: 2.5rem; /* 40 */
+  --s-6: 3rem; /* 48 */
+  --s-8: 4rem; /* 64 */
+  --s-12: 6rem; /* 96 */
+  --s-16: 8rem; /* 128 */
+
+  /* Page frame */
+  --page-max: 75rem; /* 1200 */
+  --gutter: var(--s-2);
+  --measure: 56ch; /* tight line length for running text */
+
+  /* Type families. The "Fallback" faces are defined in fonts.css and are
+     size-matched to the web fonts so the swap does not move the layout. */
+  --font-text:
+    'Familjen Grotesk', 'Familjen Grotesk Fallback', Arial, Helvetica, sans-serif;
+  --font-mono:
+    'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, 'SF Mono', Menlo,
+    Consolas, monospace;
+
+  /* Type scale. Line heights are multiples of 8px wherever the size allows. */
+  --text-body: 1rem; /* 16 / 24 */
+  --lh-body: 1.5rem;
+  --text-label: 0.75rem; /* 12 / 16, mono labels */
+  --lh-label: 1rem;
+  --text-h3: 1.25rem; /* 20 / 24 */
+  --text-h2: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+  --text-title: clamp(2.75rem, 1.75rem + 5vw, 6rem);
+  --text-display: clamp(4.5rem, 3rem + 15vw, 14rem);
+
+  /* Motion: one short duration, used on colour only. */
+  --t-fast: 120ms;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: var(--s-3);
+    --text-body: 1.125rem; /* 18 / 32 */
+    --lh-body: 2rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --gutter: var(--s-4);
+  }
+}
