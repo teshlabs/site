@@ -1,0 +1,12 @@
+# Cloudflare Pages response headers. This file is copied to the site root
+# as-is and is not served as a page.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+
+# Astro gives every file in /_astro/ a content hash in its name, so a changed
+# file always gets a new URL and the old one can be cached for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
