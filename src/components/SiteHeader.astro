@@ -1,8 +1,8 @@
 ---
 /*
-  Wordmark on the left, three links on the right. No menu toggle: with only
-  three destinations the links fit on a 360px phone screen, so there is no
-  JavaScript and nothing hidden behind a button.
+  Wordmark, three links and the theme toggle. No menu button: with only three
+  destinations the links stay visible on a phone. The one script on the page
+  is the theme toggle, below.
 */
 interface Props {
   /** Current URL path, used to mark the active link for assistive tech. */
@@ -42,6 +42,15 @@ const isCurrent = (href: string) => pathname.startsWith(href);
         }
       </ul>
     </nav>
+    <!--
+      Both words are in the markup and CSS shows the one for the theme you
+      would switch to. That way the label is right on first paint instead of
+      changing after a script runs. The accessible name is set by the script.
+    -->
+    <button class="site-header__theme label" type="button" data-theme-toggle>
+      <span class="site-header__theme-light">Light</span>
+      <span class="site-header__theme-dark">Dark</span>
+    </button>
   </div>
 </header>
 
@@ -50,15 +59,30 @@ const isCurrent = (href: string) => pathname.startsWith(href);
     border-bottom: 1px solid var(--rule);
   }
 
+  /*
+    Four items do not fit on one line at 360-390px (the three links alone take
+    about 220px), so on narrow screens the wordmark and theme toggle share the
+    first row and the links take the second. From 30rem everything is one row.
+  */
   .site-header__bar {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'mark theme'
+      'nav nav';
     align-items: center;
-    justify-content: space-between;
-    gap: var(--s-2);
-    min-height: var(--s-8);
+    column-gap: var(--s-2);
+  }
+
+  .site-header__bar > nav {
+    grid-area: nav;
+    /* Pull the first link's padding back so its text lines up with the gutter. */
+    margin-left: calc(-1 * var(--s-1));
   }
 
   .site-header__mark {
+    grid-area: mark;
+    justify-self: start;
     font-weight: 600;
     text-decoration: none;
     letter-spacing: -0.01em;
@@ -70,8 +94,6 @@ const isCurrent = (href: string) => pathname.startsWith(href);
 
   .site-header__links {
     display: flex;
-    /* Pull the last link's padding back so its text lines up with the gutter. */
-    margin-right: calc(-1 * var(--s-1));
   }
 
   .site-header__link {
@@ -92,4 +114,96 @@ const isCurrent = (href: string) => pathname.startsWith(href);
   .site-header__link:hover {
     color: var(--accent);
   }
+
+  /* A mono text button, styled like the nav links. No border, no icon. */
+  .site-header__theme {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--s-6);
+    grid-area: theme;
+    /* Pull the padding back so the word lines up with the right gutter. */
+    margin: 0 calc(-1 * var(--s-1)) 0 0;
+    padding: 0 var(--s-1);
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: color var(--t-fast) linear;
+  }
+
+  .site-header__theme:hover {
+    color: var(--accent);
+  }
+
+  @media (min-width: 30rem) {
+    .site-header__bar {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas: 'mark nav theme';
+      min-height: var(--s-8);
+    }
+
+    .site-header__bar > nav {
+      margin-left: 0;
+    }
+  }
+
+  /* Without JavaScript the head script never sets data-theme and the button
+     could do nothing, so it is hidden rather than left dead. The label shows
+     the theme a click switches to. */
+  :global(html:not([data-theme])) .site-header__theme,
+  :global(html[data-theme='dark']) .site-header__theme-dark,
+  :global(html[data-theme='light']) .site-header__theme-light {
+    display: none;
+  }
 </style>
+
+<script>
+  /*
+    Theme toggle. The head script has already applied the theme; this only
+    handles the click, saves the choice and keeps the labels in sync.
+  */
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const KEY = 'theme';
+
+  const current = () => (root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+  function saved(): string | null {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function describe() {
+    const next = current() === 'light' ? 'dark' : 'light';
+    // Contains the visible word (LIGHT / DARK) so voice control by label works.
+    button?.setAttribute('aria-label', `Switch to ${next} theme`);
+    // Point the browser UI colour at the page background, whichever theme won.
+    const bg = getComputedStyle(root).backgroundColor;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', bg));
+  }
+
+  function apply(theme: 'light' | 'dark') {
+    root.setAttribute('data-theme', theme);
+    describe();
+  }
+
+  button?.addEventListener('click', () => {
+    const next = current() === 'light' ? 'dark' : 'light';
+    apply(next);
+    try {
+      localStorage.setItem(KEY, next);
+    } catch {
+      // Storage is blocked: the choice still applies, it just will not persist.
+    }
+  });
+
+  // With no saved choice the page follows the system, including a change made
+  // while it is open. Once the visitor has chosen, their choice is left alone.
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', (event) => {
+    if (saved() === null) apply(event.matches ? 'light' : 'dark');
+  });
+
+  describe();
+</script>

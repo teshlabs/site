@@ -25,8 +25,8 @@ interface Props {
   /** Page title. The site name is appended automatically. */
   title?: string;
   /**
-   * Meta description. Optional on purpose: it is written copy, so no page
-   * ships one until it has been written. See TODO in CONTRIBUTING.md.
+   * Meta description. Optional on purpose: it is written copy, so a page
+   * leaves it unset until the owner has written one (CONTRIBUTING.md).
    */
   description?: string;
 }
@@ -41,7 +41,29 @@ const fonts = [groteskRegular, groteskSemibold, monoRegular];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e0e0c" />
+    <!--
+      Runs before first paint so the page never flashes the wrong theme. It
+      has to be inline and blocking: an external or deferred script would run
+      after the browser has already drawn the default colours. The saved
+      choice wins; with none, follow the system setting. Reading storage is
+      wrapped because it throws when site data is blocked.
+    -->
+    <script is:inline>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <!-- Browser UI colour. The media pair is right for the system setting from
+         the first byte; the toggle script rewrites both after a manual switch. -->
+    <meta name="theme-color" content="#0e0e0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2f0eb" media="(prefers-color-scheme: light)" />
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
