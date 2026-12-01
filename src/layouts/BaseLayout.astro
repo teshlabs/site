@@ -1,0 +1,85 @@
+---
+/*
+  The shell every page shares: <head>, skip link, header, main, footer.
+*/
+import '@fontsource/familjen-grotesk/latin-400.css';
+import '@fontsource/familjen-grotesk/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+
+// Preload the exact files the first screen needs. Without this the browser
+// only discovers the fonts after parsing the CSS, which delays text and makes
+// the font swap more visible. Importing with ?url gives the same hashed file
+// name the Fontsource CSS points at, so these are the same cache entries.
+import groteskRegular from '@fontsource/familjen-grotesk/files/familjen-grotesk-latin-400-normal.woff2?url';
+import groteskSemibold from '@fontsource/familjen-grotesk/files/familjen-grotesk-latin-600-normal.woff2?url';
+import monoRegular from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  /** Page title. The site name is appended automatically. */
+  title?: string;
+  /**
+   * Meta description. Optional on purpose: it is written copy, so no page
+   * ships one until it has been written. See TODO in CONTRIBUTING.md.
+   */
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const fullTitle = title ? `${title} — Tesh Labs` : 'Tesh Labs';
+const fonts = [groteskRegular, groteskSemibold, monoRegular];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e0e0c" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {
+      fonts.map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+      ))
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader pathname={Astro.url.pathname} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style is:global>
+  /* Visually hidden until focused, so keyboard users can jump past the nav. */
+  .skip-link {
+    position: absolute;
+    left: var(--s-2);
+    top: var(--s-2);
+    padding: var(--s-1) var(--s-2);
+    background: var(--fg);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+</style>

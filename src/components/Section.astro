@@ -1,0 +1,23 @@
+---
+/*
+  A numbered section: a mono number and a title in the left margin, content in
+  the main column. The id lets other pages deep-link to it.
+*/
+interface Props {
+  number: string;
+  title: string;
+  id?: string;
+}
+const { number, title, id } = Astro.props;
+const headingId = id ? `${id}-heading` : undefined;
+---
+
+<section class="section" id={id} aria-labelledby={headingId}>
+  <div class="section__head">
+    <span class="label">{number}</span>
+    <h2 class="section__title" id={headingId}>{title}</h2>
+  </div>
+  <div class="section__body">
+    <slot />
+  </div>
+</section>
