@@ -1,0 +1,26 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/*
+  Projects. One markdown file per project in src/content/projects/.
+  The file name becomes the URL: masked.md -> /projects/masked/.
+
+  Every field except title and order is optional, so a project can exist
+  before its copy is written. The pages show a TODO marker for whatever is
+  missing instead of hiding the gap.
+*/
+const projects = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    // Sort position and the two-digit REF number shown on the site.
+    order: z.number().int().positive(),
+    // Unset means "not decided yet" and renders as a TODO marker.
+    status: z.enum(['concept', 'in-progress', 'released', 'archived']).optional(),
+    // One-line description for index lists. Unset renders as a TODO marker.
+    summary: z.string().optional(),
+  }),
+});
+
+export const collections = { projects };

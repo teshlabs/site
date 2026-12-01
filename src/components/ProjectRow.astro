@@ -1,0 +1,113 @@
+---
+/*
+  One hairline row in a project list. The whole row is clickable, but the real
+  link is the title: a pseudo-element on it stretches over the row. That keeps
+  one link per project for screen readers and still gives a big touch target.
+*/
+import type { CollectionEntry } from 'astro:content';
+import Todo from './Todo.astro';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  /** Show the one-line summary (or its TODO marker) under the title. */
+  showSummary?: boolean;
+}
+
+const { entry, showSummary = false } = Astro.props;
+const ref = String(entry.data.order).padStart(2, '0');
+---
+
+<li class="row">
+  <span class="row__ref label">{ref}</span>
+  <h2 class="row__title">
+    <a class="row__link" href={`/projects/${entry.id}/`}>{entry.data.title}</a>
+  </h2>
+  <span class="row__status label">
+    {entry.data.status ? entry.data.status.replace('-', ' ') : <Todo inline />}
+  </span>
+  {
+    showSummary && (
+      <p class="row__summary">
+        {entry.data.summary ?? <Todo>Write a one-line summary in the entry's front matter.</Todo>}
+      </p>
+    )
+  }
+</li>
+
+<style>
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'ref status'
+      'title title'
+      'summary summary';
+    column-gap: var(--s-2);
+    row-gap: var(--s-1);
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--rule);
+  }
+
+  .row:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .row__ref {
+    grid-area: ref;
+  }
+
+  .row__status {
+    grid-area: status;
+    text-align: right;
+  }
+
+  .row__title {
+    grid-area: title;
+    font-size: var(--text-h2);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .row__summary {
+    grid-area: summary;
+    max-width: var(--measure);
+    color: var(--fg-dim);
+  }
+
+  .row__link {
+    text-decoration: none;
+  }
+
+  /* Stretch the link's hit area over the whole row. */
+  .row__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .row__link:focus-visible {
+    outline: none;
+  }
+
+  .row__link:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  /* Hovering anywhere on the row lights the title. */
+  .row:hover .row__link,
+  .row__link:active {
+    color: var(--accent);
+  }
+
+  @media (min-width: 48rem) {
+    .row {
+      grid-template-columns: 4rem minmax(0, 1fr) auto;
+      grid-template-areas:
+        'ref title status'
+        '. summary summary';
+      align-items: baseline;
+    }
+  }
+</style>
