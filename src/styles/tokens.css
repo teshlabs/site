@@ -3,16 +3,21 @@
   from here, so a visual change is a change to this one file.
 */
 :root {
+  /* Dark is the base theme. Light is defined twice below (system preference
+     and an explicit choice) because CSS cannot share one block between a
+     media query and an attribute selector. */
   color-scheme: dark;
 
   /* Colour. Orange is the only accent and is reserved for things that are
-     live or interactive (hover, focus, selection). Never use it as decoration. */
+     live or interactive (hover, focus, selection). Never use it as decoration.
+     Contrast ratios are against --bg; the accent also sits behind --bg text
+     in ::selection, which is the same pair. */
   --bg: #0e0e0c;
-  --fg: #e8e6e1;
-  --fg-dim: #a8a59d; /* 7.8:1 on --bg, safe for small text */
-  --accent: #ff5a1f; /* 6.2:1 on --bg */
-  --rule: #34332f; /* hairlines between sections and rows */
-  --rule-strong: #5a5851; /* hairlines that must stay visible, e.g. TODO markers */
+  --fg: #e8e6e1; /* 15.5:1 */
+  --fg-dim: #a8a59d; /* 7.85:1, safe for small text */
+  --accent: #ff5a1f; /* 6.2:1 */
+  --rule: #34332f; /* 1.53:1, hairlines between sections and rows */
+  --rule-strong: #5a5851; /* 2.71:1, hairlines that must stay visible, e.g. TODO markers */
 
   /* Spacing: a strict 8px scale. Expressed in rem so it follows the reader's
      browser font size, but 1 unit is 8px at the default. */
@@ -65,4 +70,33 @@
   :root {
     --gutter: var(--s-4);
   }
+}
+
+/*
+  Light theme. Same roles, same contrast ratios as dark: --fg-dim, --rule and
+  --rule-strong sit on the line between --bg and --fg at the point that gives
+  the dark theme's ratio. The accent keeps its orange hue but is darkened,
+  because #ff5a1f is only 2.7:1 on paper and the accent is used for small
+  text on hover.
+*/
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --bg: #f2f0eb;
+    --fg: #141412; /* 16.2:1 */
+    --fg-dim: #4a4a47; /* 7.81:1 */
+    --accent: #c93500; /* 4.62:1 */
+    --rule: #c6c5c0; /* 1.52:1 */
+    --rule-strong: #94938f; /* 2.70:1 */
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f2f0eb;
+  --fg: #141412;
+  --fg-dim: #4a4a47;
+  --accent: #c93500;
+  --rule: #c6c5c0;
+  --rule-strong: #94938f;
 }
