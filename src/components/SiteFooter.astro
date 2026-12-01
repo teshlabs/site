@@ -1,0 +1,23 @@
+---
+// Year is evaluated at build time, which is fine for a static site: it updates
+// the next time the site is deployed.
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__bar">
+    <span class="label">&copy; {year} Tesh Labs</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--rule);
+  }
+
+  .site-footer__bar {
+    display: flex;
+    align-items: center;
+    min-height: var(--s-8);
+  }
+</style>

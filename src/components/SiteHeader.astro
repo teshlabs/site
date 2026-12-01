@@ -1,0 +1,95 @@
+---
+/*
+  Wordmark on the left, three links on the right. No menu toggle: with only
+  three destinations the links fit on a 360px phone screen, so there is no
+  JavaScript and nothing hidden behind a button.
+*/
+interface Props {
+  /** Current URL path, used to mark the active link for assistive tech. */
+  pathname: string;
+}
+const { pathname } = Astro.props;
+
+const links = [
+  { href: '/projects/', label: 'Projects' },
+  { href: '/research/', label: 'Research' },
+  { href: '/about/', label: 'About' },
+];
+
+// Section match, so /projects/masked/ still marks "Projects" as current.
+const isCurrent = (href: string) => pathname.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="site-header__mark" href="/" aria-current={pathname === '/' ? 'page' : undefined}>
+      Tesh Labs
+    </a>
+    <nav aria-label="Primary">
+      <ul class="site-header__links">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                class="site-header__link label"
+                href={link.href}
+                aria-current={isCurrent(link.href) ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2);
+    min-height: var(--s-8);
+  }
+
+  .site-header__mark {
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    /* 48px tall hit area, wider than the text so it is easy to tap. */
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--s-6);
+  }
+
+  .site-header__links {
+    display: flex;
+    /* Pull the last link's padding back so its text lines up with the gutter. */
+    margin-right: calc(-1 * var(--s-1));
+  }
+
+  .site-header__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--s-6);
+    padding-inline: var(--s-1);
+    text-decoration: none;
+  }
+
+  /* The current page is full-strength text with an underline; the rest are dim. */
+  .site-header__link[aria-current='page'] {
+    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 0.5rem;
+  }
+
+  .site-header__link:hover {
+    color: var(--accent);
+  }
+</style>

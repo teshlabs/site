@@ -1,0 +1,50 @@
+---
+/*
+  Visible marker for copy that has not been written yet. The site owner writes
+  every word, so wherever text belongs this renders a solid "TODO" tag plus a
+  short note on what is needed. It is deliberately not the accent colour: the
+  accent is for live things, and a missing paragraph is not one.
+
+  Find every remaining one with `npm run todos`.
+*/
+interface Props {
+  /** Render the tag only, for tight spots such as a table cell. */
+  inline?: boolean;
+}
+const { inline = false } = Astro.props;
+---
+
+<span class:list={['todo', { 'todo--inline': inline }]} data-todo>
+  <span class="todo__tag">TODO</span>
+  {!inline && <span class="todo__note"><slot /></span>}
+</span>
+
+<style>
+  .todo {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-2);
+    padding: var(--s-1) var(--s-2);
+    border: 1px dashed var(--rule-strong);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    letter-spacing: 0.04em;
+    color: var(--fg-dim);
+    max-width: var(--measure);
+  }
+
+  .todo--inline {
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+  }
+
+  .todo__tag {
+    flex: none;
+    padding-inline: var(--s-1);
+    background: var(--fg);
+    color: var(--bg);
+    letter-spacing: 0.08em;
+  }
+</style>
