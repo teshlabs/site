@@ -5,6 +5,8 @@ import Section from '../components/Section.astro';
 import FrequencyScale from '../components/FrequencyScale.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import { areas } from '../data/areas';
+import { products } from '../data/bench';
+import { contact } from '../data/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -28,7 +30,13 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       </figure>
     </section>
 
-    <Section number="01" title="Research areas" id="areas">
+    <Section number="01" title="Vision" id="vision">
+      <p class="statement">Great sound should not depend on what you can afford.</p>
+      <p class="measure dim">I learned sound with a phone and microphones I built myself. Tesh Labs is for everyone still working around what they do not have: better listening, safer ears and, one day, hardware made here.</p>
+      <p><a class="label more" href="/vision/">Read the vision</a></p>
+    </Section>
+
+    <Section number="02" title="Research areas" id="areas">
       <ul class="areas">
         {
           areas.map((area) => (
@@ -42,10 +50,32 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       </ul>
     </Section>
 
-    <Section number="02" title="Projects" id="projects">
+    <Section number="03" title="Projects" id="projects">
       <ul class="project-list">
         {projects.map((entry) => <ProjectRow entry={entry} />)}
       </ul>
+    </Section>
+
+    <Section number="04" title="On the bench" id="bench">
+      <ul class="areas">
+        {
+          products.map((item) => (
+            <li class="areas__item">
+              <a class="areas__link bench-link" href={`/products/#${item.slug}`}>
+                <span>{item.title}</span>
+                <span class="label">{item.status}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
+
+    <Section number="05" title="Contact" id="contact">
+      <p class="statement">
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </p>
+      <p class="measure dim">For early builds, listening tests, collaborations or just to talk about sound.</p>
     </Section>
   </div>
 </BaseLayout>
@@ -100,6 +130,37 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
   .areas__link:hover {
     color: var(--accent);
+  }
+
+  /* Product rows carry a status on the right, like the project rows. */
+  .bench-link {
+    justify-content: space-between;
+    gap: var(--s-2);
+  }
+
+  /* Large regular-weight line, used for the vision statement and the email. */
+  .statement {
+    max-width: 22ch;
+    font-size: var(--text-h2);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .statement a {
+    text-decoration-color: var(--rule-strong);
+  }
+
+  .dim {
+    margin-top: var(--s-3);
+    color: var(--fg-dim);
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--s-6);
+    margin-top: var(--s-1);
   }
 
   @media (min-width: 48rem) {

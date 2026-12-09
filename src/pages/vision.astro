@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import { contact } from '../data/site';
+
+// Where the lab is going. Kept as lines so each one gets its own hairline row.
+const horizon = [
+  'Music and cinema you feel all around you, on the phone and headphones you already own.',
+  'Headphones, headsets and studio gear designed and tested here.',
+  'Hearing research: protecting the ears of people who work with sound, and helping people with hearing loss hear more of the world.',
+  'Sound for AR and VR that stays where it belongs while you move.',
+];
+
+// How the work is done. Title plus one or two sentences each.
+const principles = [
+  {
+    title: 'Affordable by design',
+    body: 'Price is part of the design, not something worked out at the end. If the thirteen-year-old version of me could not reach it, it is not finished.',
+  },
+  {
+    title: 'Measured, not claimed',
+    body: 'Everything is tested with real listeners before I say it works. The results go up, including the ones that fail.',
+  },
+  {
+    title: 'The mix belongs to the artist',
+    body: 'Anything I build that changes how music sounds has to respect what the artist and the engineer decided. Better listening, not a different song.',
+  },
+  {
+    title: 'Ears first',
+    body: 'Nothing made here should cost anyone their hearing. Safe listening is built in from the start.',
+  },
+  {
+    title: 'Software now, hardware later',
+    body: 'Software lets me ship, learn and fix things without a factory. Hardware comes when the lab has earned it.',
+  },
+];
+---
+
+<BaseLayout
+  title="Vision"
+  description="Why Tesh Labs exists: great sound that does not depend on what you can afford."
+>
+  <div class="wrap">
+    <header class="vision-head">
+      <span class="label">Vision</span>
+      <h1 class="vision-head__title">Great sound should not depend on what you can afford.</h1>
+    </header>
+
+    <Section number="01" title="Where this comes from" id="origin">
+      <div class="prose">
+        <p>I started making music at thirteen with a phone, microphones I put together myself and a pop filter I built from whatever was at home. Most of what I know about sound, I learned by working around what I did not have.</p>
+        <p>I do not regret any of it. It taught me how sound really behaves. But it was harder than it needed to be, and most of what made it hard was money.</p>
+        <p>The best listening in the world still sits behind expensive hardware. Spatial music depends on which phone you own. Honest monitoring needs a treated room. And most producers I know never think about their hearing until something has already gone wrong. Tesh Labs is how I want to change that, starting here in Lagos.</p>
+      </div>
+    </Section>
+
+    <Section number="02" title="Where it is going" id="horizon">
+      <p class="measure lede">Over the next five years I want the lab working at the edge of audio, in software first and then in hardware.</p>
+      <ul class="lines">
+        {horizon.map((line) => <li class="lines__item">{line}</li>)}
+      </ul>
+      <p class="measure aside">None of this exists yet. Writing it down here is how I hold myself to it.</p>
+    </Section>
+
+    <Section number="03" title="How the lab works" id="principles">
+      <ol class="principles">
+        {
+          principles.map((p, index) => (
+            <li class="principles__item">
+              <span class="label">{String(index + 1).padStart(2, '0')}</span>
+              <h3 class="principles__title">{p.title}</h3>
+              <p class="principles__body">{p.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </Section>
+
+    <Section number="04" title="Right now" id="now">
+      <div class="prose">
+        <p>Today Tesh Labs is one person, a laptop and a phone. I am a student at the University of Lagos, and I build this in the hours around my degree. That is the honest size of it.</p>
+        <p>The work is real, though. One project is live, one is in listening tests and one is being written. You can follow it on <a href="/projects/">Projects</a> and <a href="/research/">Research</a>, see what is coming on <a href="/products/">Products</a>, or write to me at <a href={`mailto:${contact.email}`}>{contact.email}</a> if you want to help.</p>
+      </div>
+    </Section>
+  </div>
+</BaseLayout>
+
+<style>
+  .vision-head {
+    display: grid;
+    gap: var(--s-3);
+    padding-block: var(--s-8) var(--s-8);
+  }
+
+  /* The statement is the page, so it gets the near-display size and a tight
+     line length that breaks it into three or four strong lines. */
+  .vision-head__title {
+    max-width: 16ch;
+    font-size: var(--text-title);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .lede {
+    font-size: var(--text-h3);
+    line-height: var(--s-4);
+  }
+
+  .lines {
+    margin-top: var(--s-4);
+  }
+
+  .lines__item {
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--rule);
+    font-size: var(--text-h2);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 28ch;
+  }
+
+  .lines__item:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .aside {
+    margin-top: var(--s-3);
+    color: var(--fg-dim);
+  }
+
+  .principles__item {
+    display: grid;
+    gap: var(--s-1);
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--rule);
+  }
+
+  .principles__item:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .principles__title {
+    font-size: var(--text-h3);
+    line-height: var(--s-3);
+  }
+
+  .principles__body {
+    max-width: var(--measure);
+    color: var(--fg-dim);
+  }
+
+  @media (min-width: 48rem) {
+    .vision-head {
+      padding-block: var(--s-12) var(--s-12);
+    }
+
+    .principles__item {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      column-gap: var(--s-2);
+    }
+
+    .principles__title,
+    .principles__body {
+      grid-column: 2;
+    }
+
+    .principles__item > .label {
+      grid-row: 1;
+    }
+
+    /* The section's own hairline already sits on top; drop the doubled rule. */
+    .principles__item:first-child {
+      border-top: 0;
+    }
+  }
+</style>

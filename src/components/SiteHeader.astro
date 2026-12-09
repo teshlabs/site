@@ -1,6 +1,6 @@
 ---
 /*
-  Wordmark, three links and the theme toggle. No menu button: with only three
+  Wordmark, five links and the theme toggle. No menu button: with only five
   destinations the links stay visible on a phone. The one script on the page
   is the theme toggle, below.
 */
@@ -11,7 +11,9 @@ interface Props {
 const { pathname } = Astro.props;
 
 const links = [
+  { href: '/vision/', label: 'Vision' },
   { href: '/projects/', label: 'Projects' },
+  { href: '/products/', label: 'Products' },
   { href: '/research/', label: 'Research' },
   { href: '/about/', label: 'About' },
 ];
@@ -60,9 +62,9 @@ const isCurrent = (href: string) => pathname.startsWith(href);
   }
 
   /*
-    Four items do not fit on one line at 360-390px (the three links alone take
-    about 220px), so on narrow screens the wordmark and theme toggle share the
-    first row and the links take the second. From 30rem everything is one row.
+    The links do not fit beside the wordmark at 360-390px (the five links alone
+    take about 400px), so on narrow screens the wordmark and theme toggle share the
+    first row and the links take the second. From 48rem everything is one row.
   */
   .site-header__bar {
     display: grid;
@@ -92,8 +94,11 @@ const isCurrent = (href: string) => pathname.startsWith(href);
     min-height: var(--s-6);
   }
 
+  /* Five links can outgrow a 360px row, so they wrap onto a second line
+     rather than scroll sideways or shrink below a 48px touch target. */
   .site-header__links {
     display: flex;
+    flex-wrap: wrap;
   }
 
   .site-header__link {
@@ -134,7 +139,7 @@ const isCurrent = (href: string) => pathname.startsWith(href);
     color: var(--accent);
   }
 
-  @media (min-width: 30rem) {
+  @media (min-width: 48rem) {
     .site-header__bar {
       grid-template-columns: minmax(0, 1fr) auto auto;
       grid-template-areas: 'mark nav theme';
