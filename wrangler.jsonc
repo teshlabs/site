@@ -1,0 +1,12 @@
+// Cloudflare Workers config. The site is fully static, so the Worker only
+// serves the built files in dist/. Without this file "wrangler deploy" has
+// nothing to tell it where the build output is.
+{
+  "name": "teshlabs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Serve dist/404.html with a 404 status for unknown paths.
+    "not_found_handling": "404-page"
+  }
+}
