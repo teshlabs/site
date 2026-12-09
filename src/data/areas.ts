@@ -8,7 +8,7 @@ export const areas = [
   {
     slug: 'spatial-audio',
     title: 'Spatial audio',
-    body: "Spatial music shouldn't depend on which phone you own. I'm working on rendering that lives inside the app, keeps the mix intact and works on any song. That work is SoundStage.",
+    body: "Spatial music shouldn't depend on which phone you own. SoundStage renders it inside the app, on any song, without touching the mix.",
   },
   {
     slug: 'hearing-health',
@@ -18,6 +18,6 @@ export const areas = [
   {
     slug: 'audio-dsp',
     title: 'Audio DSP',
-    body: "The maths under everything else: filters, compression, analysis. I study it on my own alongside my degree, working through Kinsler's Fundamentals of Acoustics and Li and Cox's Digital Signal Processing in Audio and Acoustical Engineering.",
+    body: "The maths under everything else. I write the signal processing behind every Tesh Labs tool: filtering, dynamics, convolution and spectral analysis, tuned by ear as much as by the numbers.",
   },
 ] as const;
