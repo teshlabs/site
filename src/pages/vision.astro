@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
-import { contact } from '../data/site';
 
 // Where the lab is going. Kept as lines so each one gets its own hairline row.
 const horizon = [
@@ -29,10 +28,6 @@ const principles = [
     title: 'Ears first',
     body: 'Nothing made here should cost anyone their hearing. Safe listening is built in from the start.',
   },
-  {
-    title: 'Software now, hardware later',
-    body: 'Software lets me ship, learn and fix things without a factory. Hardware comes when the lab has earned it.',
-  },
 ];
 ---
 
@@ -55,11 +50,9 @@ const principles = [
     </Section>
 
     <Section number="02" title="Where it is going" id="horizon">
-      <p class="measure lede">Over the next five years I want the lab working at the edge of audio, in software first and then in hardware.</p>
       <ul class="lines">
         {horizon.map((line) => <li class="lines__item">{line}</li>)}
       </ul>
-      <p class="measure aside">None of this exists yet. Writing it down here is how I hold myself to it.</p>
     </Section>
 
     <Section number="03" title="How the lab works" id="principles">
@@ -76,12 +69,6 @@ const principles = [
       </ol>
     </Section>
 
-    <Section number="04" title="Right now" id="now">
-      <div class="prose">
-        <p>Today Tesh Labs is one person, a laptop and a phone. I am a student at the University of Lagos, and I build this in the hours around my degree. That is the honest size of it.</p>
-        <p>The work is real, though. One project is live, one is in listening tests and one is being written. You can follow it on <a href="/projects/">Projects</a> and <a href="/research/">Research</a>, see what is coming on <a href="/products/">Products</a>, or write to me at <a href={`mailto:${contact.email}`}>{contact.email}</a> if you want to help.</p>
-      </div>
-    </Section>
   </div>
 </BaseLayout>
 
@@ -101,15 +88,6 @@ const principles = [
     letter-spacing: -0.035em;
   }
 
-  .lede {
-    font-size: var(--text-h3);
-    line-height: var(--s-4);
-  }
-
-  .lines {
-    margin-top: var(--s-4);
-  }
-
   .lines__item {
     padding-block: var(--s-3);
     border-top: 1px solid var(--rule);
@@ -121,11 +99,6 @@ const principles = [
 
   .lines__item:last-child {
     border-bottom: 1px solid var(--rule);
-  }
-
-  .aside {
-    margin-top: var(--s-3);
-    color: var(--fg-dim);
   }
 
   .principles__item {
@@ -169,7 +142,8 @@ const principles = [
     }
 
     /* The section's own hairline already sits on top; drop the doubled rule. */
-    .principles__item:first-child {
+    .principles__item:first-child,
+    .lines__item:first-child {
       border-top: 0;
     }
   }

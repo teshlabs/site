@@ -1,6 +1,6 @@
 ---
 /*
-  Wordmark, five links and the theme toggle. No menu button: with only five
+  Wordmark, four links and the theme toggle. No menu button: with only four
   destinations the links stay visible on a phone. The one script on the page
   is the theme toggle, below.
 */
@@ -13,7 +13,6 @@ const { pathname } = Astro.props;
 const links = [
   { href: '/vision/', label: 'Vision' },
   { href: '/projects/', label: 'Projects' },
-  { href: '/products/', label: 'Products' },
   { href: '/research/', label: 'Research' },
   { href: '/about/', label: 'About' },
 ];
@@ -62,8 +61,8 @@ const isCurrent = (href: string) => pathname.startsWith(href);
   }
 
   /*
-    The links do not fit beside the wordmark at 360-390px (the five links alone
-    take about 400px), so on narrow screens the wordmark and theme toggle share the
+    The links do not fit beside the wordmark at 360-390px (the four links alone
+    take about 330px), so on narrow screens the wordmark and theme toggle share the
     first row and the links take the second. From 48rem everything is one row.
   */
   .site-header__bar {
