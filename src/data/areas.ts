@@ -1,5 +1,5 @@
 /*
-  The lab's four research areas, in the owner's own wording. Used by the Home
+  The lab's research areas, in the owner's own wording. Used by the Home
   page index and as the section list on the Research page, so the two stay in
   step. The slug is the anchor on /research/. The body is the section text on
   the Research page.
@@ -8,21 +8,16 @@ export const areas = [
   {
     slug: 'spatial-audio',
     title: 'Spatial audio',
-    body: "Spatial music shouldn't depend on which phone you own. I'm working on rendering that lives inside the app, keeps the mix intact and works on any song. That work is SoundStage.",
-  },
-  {
-    slug: 'ar-vr-sound',
-    title: 'AR/VR sound',
-    body: "Nothing built here yet. This is where spatial audio goes next: sound that stays fixed in the room while your head moves. I'll get here once the rendering side of SoundStage is solid.",
+    body: "Spatial music shouldn't depend on which phone you own. SoundStage renders it inside the app, on any song, without touching the mix.",
   },
   {
     slug: 'hearing-health',
     title: 'Hearing health',
-    body: "Everyone who works with sound depends on their ears, and most of us don't protect them. Beyond the Decibel is my starting point.",
+    body: "Everyone who works with sound depends on their ears, and most of us don't protect them. Loud sessions, long hours and no breaks add up long before anyone notices.",
   },
   {
     slug: 'audio-dsp',
     title: 'Audio DSP',
-    body: "The maths under everything else: filters, compression, analysis. I study it on my own alongside my degree, working through Kinsler's Fundamentals of Acoustics and Li and Cox's Digital Signal Processing in Audio and Acoustical Engineering.",
+    body: "The maths under everything else. I write the signal processing behind every Tesh Labs tool: filtering, dynamics, convolution and spectral analysis, tuned by ear as much as by the numbers.",
   },
 ] as const;

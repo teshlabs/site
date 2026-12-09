@@ -8,12 +8,12 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
 <BaseLayout
   title="Projects"
-  description="Projects from Tesh Labs: SoundStage, Masked and Beyond the Decibel."
+  description="Projects from Tesh Labs: SoundStage and Masked."
 >
   <div class="wrap">
     <header class="page-head">
       <h1>Projects</h1>
-      <p class="measure">Things I have built or am building. Each one is either live or has its code public.</p>
+      <p class="measure">Every project here is live, with its code public.</p>
     </header>
     <ul>
       {projects.map((entry) => <ProjectRow entry={entry} showSummary />)}

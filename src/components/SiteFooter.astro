@@ -1,4 +1,6 @@
 ---
+import { contact } from '../data/site';
+
 // Year is evaluated at build time, which is fine for a static site: it updates
 // the next time the site is deployed.
 const year = new Date().getFullYear();
@@ -6,7 +8,8 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="wrap site-footer__bar">
-    <span class="label">&copy; {year} Tesh Labs</span>
+    <span class="label">&copy; {year} Tesh Labs, Lagos</span>
+    <a class="label" href={`mailto:${contact.email}`}>{contact.email}</a>
   </div>
 </footer>
 
@@ -17,7 +20,10 @@ const year = new Date().getFullYear();
 
   .site-footer__bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    column-gap: var(--s-3);
     min-height: var(--s-8);
   }
 </style>
