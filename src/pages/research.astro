@@ -1,17 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
+import BenchRow from '../components/BenchRow.astro';
 import { areas } from '../data/areas';
+import { studies } from '../data/bench';
 ---
 
 <BaseLayout
   title="Research"
-  description="Tesh Labs research areas: spatial audio, AR/VR sound, hearing health and audio DSP."
+  description="Tesh Labs research: spatial audio, AR/VR sound, hearing health, audio DSP and the studies planned in each."
 >
   <div class="wrap">
     <header class="page-head">
       <h1>Research</h1>
-      <p class="measure">The areas I work in. Some already have work out, some are still reading and notes.</p>
+      <p class="measure">The areas I work in, and the studies I am running or planning in them. Some already have work out, some are still reading and notes.</p>
     </header>
 
     {
@@ -21,5 +23,27 @@ import { areas } from '../data/areas';
         </Section>
       ))
     }
+
+    <!-- A heading of its own so the studies read as a second index, not more areas. -->
+    <header class="page-head studies-head" id="studies">
+      <h2 class="studies-head__title">Studies</h2>
+      <p class="measure">Questions I want answered, each with the reason it matters. Results, good or bad, will be published on this page.</p>
+    </header>
+
+    <ol>
+      {studies.map((item, index) => <BenchRow item={item} index={index} />)}
+    </ol>
   </div>
 </BaseLayout>
+
+<style>
+  .studies-head {
+    border-top: 1px solid var(--rule);
+  }
+
+  .studies-head__title {
+    font-size: var(--text-title);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+</style>
