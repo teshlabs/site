@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
-import Todo from '../components/Todo.astro';
+import { contact } from '../data/site';
 ---
 
 <BaseLayout
@@ -16,14 +16,27 @@ import Todo from '../components/Todo.astro';
     <Section number="01" title="Background" id="background">
       <div class="prose">
         <p>I'm Daniel Omotesho. Most people call me Tesh. I study Electrical and Electronic Engineering at the University of Lagos, and I make music: I produce, mix and master, mostly in FL Studio and Cubase.</p>
-        <p>Tesh Labs is where the two meet. I want to build audio products for spatial sound, listening and hearing health, software first and hardware later.</p>
+        <p>Tesh Labs is where the two meet. I want to build audio products for spatial sound, listening and hearing health, software first and hardware later. The <a href="/vision/">vision</a> page says why.</p>
         <p>Most of this site, and the projects on it, were built from my phone.</p>
         <p>Recent credit: mix and master on "Empty" by ARRET, released November 2026 on Spotify and Apple Music.</p>
       </div>
     </Section>
 
     <Section number="02" title="Contact" id="contact">
-      <Todo>Add the contact details you want public.</Todo>
+      <dl class="meta measure">
+        <div>
+          <dt class="label">Email</dt>
+          <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+        </div>
+        <div>
+          <dt class="label">GitHub</dt>
+          <dd><a href={contact.github}>teshlabs</a></dd>
+        </div>
+        <div>
+          <dt class="label">Personal</dt>
+          <dd><a href={contact.personal}>teshaudio</a></dd>
+        </div>
+      </dl>
     </Section>
   </div>
 </BaseLayout>
