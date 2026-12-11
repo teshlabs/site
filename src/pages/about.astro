@@ -6,22 +6,30 @@ import { contact } from '../data/site';
 
 <BaseLayout
   title="About"
-  description="Daniel Omotesho, music producer and founder of Tesh Labs, Lagos."
+  description="Tesh Labs is an audio lab in Lagos, founded by Daniel Omotesho."
 >
   <div class="wrap">
     <header class="page-head">
       <h1>About</h1>
     </header>
 
-    <Section number="01" title="Background" id="background">
+    <Section number="01" title="The lab" id="lab">
       <div class="prose">
-        <p>I'm Daniel Omotesho, known as Tesh. I produce, mix and master records in Lagos, and I write the audio software behind Tesh Labs.</p>
-        <p>Tesh Labs is where the two meet: tools for spatial sound, listening and hearing health. The <a href="/vision/">vision</a> page says why.</p>
-        <p>Latest credit: mixing and mastering on "Empty" by ARRET, out on Spotify and Apple Music.</p>
+        <p>Tesh Labs is an audio lab in Lagos. It builds software for spatial sound, listening and hearing health. The <a href="/vision/">vision</a> page sets out why.</p>
       </div>
     </Section>
 
-    <Section number="02" title="Contact" id="contact">
+    <Section number="02" title="Leadership" id="founder">
+      <!-- Name and role first, as a credit line, then what the role covers. -->
+      <p class="founder__name">Daniel Omotesho</p>
+      <p class="label founder__role">Founder</p>
+      <div class="prose founder__body">
+        <p>Daniel founded Tesh Labs and sets its direction. He leads the design of its software, from the signal processing up.</p>
+        <p>He also produces, mixes and masters records. That work sets the standard every Tesh Labs tool is held to. His latest credit is mixing and mastering on "Empty" by ARRET.</p>
+      </div>
+    </Section>
+
+    <Section number="03" title="Contact" id="contact">
       <dl class="meta measure">
         <div>
           <dt class="label">Email</dt>
@@ -32,10 +40,27 @@ import { contact } from '../data/site';
           <dd><a href={contact.github}>teshlabs</a></dd>
         </div>
         <div>
-          <dt class="label">Personal</dt>
+          <dt class="label">Founder</dt>
           <dd><a href={contact.personal}>teshaudio</a></dd>
         </div>
       </dl>
     </Section>
   </div>
 </BaseLayout>
+
+<style>
+  .founder__name {
+    font-size: var(--text-h2);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .founder__role {
+    margin-top: var(--s-1);
+    color: var(--fg-dim);
+  }
+
+  .founder__body {
+    margin-top: var(--s-4);
+  }
+</style>
