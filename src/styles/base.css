@@ -75,7 +75,7 @@ a:hover {
   color: var(--accent);
 }
 
-/* Orange focus ring: focus is an interactive state, so the accent applies. */
+/* Amber focus ring: focus is an interactive state, so the accent applies. */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
