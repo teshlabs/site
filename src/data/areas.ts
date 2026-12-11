@@ -18,6 +18,6 @@ export const areas = [
   {
     slug: 'audio-dsp',
     title: 'Audio DSP',
-    body: "The maths under everything else. I write the signal processing behind every Tesh Labs tool: filtering, dynamics, convolution and spectral analysis, tuned by ear as much as by the numbers.",
+    body: "The maths under everything else. Tesh Labs writes the signal processing behind every tool it makes: filtering, dynamics, convolution and spectral analysis, tuned by ear as much as by the numbers.",
   },
 ] as const;

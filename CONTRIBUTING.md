@@ -7,7 +7,7 @@ These rules apply to every change in this repository.
 - All site copy is written by the owner. Wherever text is needed, use the `Todo` component (or a line starting with `TODO:` inside a content file) so the gap is visible on the page. Never fill a gap with invented or placeholder text that reads as real.
 - Run `npm run todos` to list what is still unwritten.
 - Pages do not ship a meta description until one has been written. The layout accepts an optional `description` prop; leave it unset until then.
-- The owner is a student. Do not describe them with a job title.
+- The owner is described as the founder of Tesh Labs, in the third person. Never CEO, never engineer.
 
 ## Code
 
