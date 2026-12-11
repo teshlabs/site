@@ -1,7 +1,7 @@
 /*
   Fallback faces for the self-hosted web fonts.
 
-  While Familjen Grotesk and JetBrains Mono load, the browser draws text in a
+  While Familjen Grotesk, Geist and JetBrains Mono load, the browser draws text in a
   local system font. These rules stretch and re-space that system font so its
   line boxes and character widths match the web font, which means the text
   does not reflow (no layout shift) when the real font arrives. The numbers
@@ -34,5 +34,19 @@
   size-adjust: 99.98%;
   ascent-override: 102.02%;
   descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+/* Geist 500 is only used for the wordmark. Measured from the Fontsource
+   file: advance widths run 3% wider than Arial, so Arial is scaled up to
+   match, and the overrides are Geist's own 1005/295 metrics divided by
+   that scale. */
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial');
+  font-weight: 500;
+  size-adjust: 102.97%;
+  ascent-override: 97.6%;
+  descent-override: 28.65%;
   line-gap-override: 0%;
 }

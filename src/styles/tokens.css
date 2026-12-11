@@ -8,14 +8,19 @@
      media query and an attribute selector. */
   color-scheme: dark;
 
-  /* Colour. Orange is the only accent and is reserved for things that are
+  /* Colour. Amber is the only accent and is reserved for things that are
      live or interactive (hover, focus, selection). Never use it as decoration.
-     Contrast ratios are against --bg; the accent also sits behind --bg text
-     in ::selection, which is the same pair. */
+     It is the same amber as the lens in the logo, so every hover and focus
+     ring points back to the mark. Contrast ratios are against --bg; the
+     accent also sits behind --bg text in ::selection, which is the same pair. */
   --bg: #0e0e0c;
   --fg: #e8e6e1; /* 15.5:1 */
   --fg-dim: #a8a59d; /* 7.85:1, safe for small text */
-  --accent: #ff5a1f; /* 6.2:1 */
+  --accent: #ffb000; /* 10.5:1 */
+  /* The logo's lens. Kept separate from --accent because it never changes
+     with the theme: a logo is drawn the same way everywhere. Used by the
+     Logo component only. */
+  --brand-amber: #ffb000;
   --rule: #34332f; /* 1.53:1, hairlines between sections and rows */
   --rule-strong: #5a5851; /* 2.71:1, hairlines that must stay visible, e.g. TODO markers */
 
@@ -40,6 +45,9 @@
      size-matched to the web fonts so the swap does not move the layout. */
   --font-text:
     'Familjen Grotesk', 'Familjen Grotesk Fallback', Arial, Helvetica, sans-serif;
+  /* The wordmark face, matching the logo lockup. Used for the brand name
+     only (header and home title), not running text. */
+  --font-brand: 'Geist', 'Geist Fallback', Arial, Helvetica, sans-serif;
   --font-mono:
     'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, 'SF Mono', Menlo,
     Consolas, monospace;
@@ -75,9 +83,10 @@
 /*
   Light theme. Same roles, same contrast ratios as dark: --fg-dim, --rule and
   --rule-strong sit on the line between --bg and --fg at the point that gives
-  the dark theme's ratio. The accent keeps its orange hue but is darkened,
-  because #ff5a1f is only 2.7:1 on paper and the accent is used for small
-  text on hover.
+  the dark theme's ratio. The accent keeps its amber hue but is darkened,
+  because #ffb000 is only 1.8:1 on paper and the accent is used for small
+  text on hover. --brand-amber stays bright: it fills a shape inside dark
+  rings, not text.
 */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
@@ -85,7 +94,7 @@
     --bg: #f2f0eb;
     --fg: #141412; /* 16.2:1 */
     --fg-dim: #4a4a47; /* 7.81:1 */
-    --accent: #c93500; /* 4.62:1 */
+    --accent: #946000; /* 4.69:1 */
     --rule: #c6c5c0; /* 1.52:1 */
     --rule-strong: #94938f; /* 2.70:1 */
   }
@@ -96,7 +105,7 @@
   --bg: #f2f0eb;
   --fg: #141412;
   --fg-dim: #4a4a47;
-  --accent: #c93500;
+  --accent: #946000;
   --rule: #c6c5c0;
   --rule-strong: #94938f;
 }
