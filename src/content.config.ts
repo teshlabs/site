@@ -17,7 +17,9 @@ const projects = defineCollection({
     // Sort position and the two-digit REF number shown on the site.
     order: z.number().int().positive(),
     // Unset means "not decided yet" and renders as a TODO marker.
-    status: z.enum(['concept', 'in-progress', 'released', 'archived']).optional(),
+    // "coming-soon" is for an announced product still in build: unlike
+    // "in-progress" it has no public demo or code to link to yet.
+    status: z.enum(['concept', 'in-progress', 'coming-soon', 'released', 'archived']).optional(),
     // One-line description for index lists. Unset renders as a TODO marker.
     summary: z.string().optional(),
     // Optional outbound links, shown on the project page in this order.

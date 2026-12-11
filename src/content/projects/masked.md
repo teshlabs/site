@@ -1,6 +1,6 @@
 ---
 title: Masked
-order: 2
+order: 3
 status: released
 summary: "A five-minute listening game. Can your ears beat MP3?"
 links:
