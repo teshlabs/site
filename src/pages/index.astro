@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import FrequencyScale from '../components/FrequencyScale.astro';
 import ProjectRow from '../components/ProjectRow.astro';
+import Logo from '../components/Logo.astro';
 import { areas } from '../data/areas';
 import { contact } from '../data/site';
 
@@ -13,10 +14,15 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 <BaseLayout description="Tesh Labs is an audio lab in Lagos working on spatial audio, listening and hearing health.">
   <div class="wrap">
     <section class="hero" aria-labelledby="home-title">
-      <h1 id="home-title" class="hero__title">
-        <span>Tesh</span>
-        <span>Labs</span>
-      </h1>
+      <div class="hero__brand">
+        <h1 id="home-title" class="hero__title">
+          <span>Tesh</span>
+          <span>Labs</span>
+        </h1>
+        <!-- The logo at display size. Hidden from assistive tech because the
+             heading beside it already says the name. -->
+        <Logo class="hero__mark" size="100%" />
+      </div>
       <div class="hero__statement">
         <p>Tesh Labs is an audio lab in Lagos. It builds software that changes how music is heard, and tests every piece of it with real listeners.</p>
       </div>
@@ -71,8 +77,42 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     gap: var(--s-4);
   }
 
-  /* The display size is the design: two stacked words, flush left. */
+  /*
+    Title and mark share one row: the mark follows "Labs" directly, with its
+    rings resting on the same baseline, so the two read as one lockup at
+    display size. The mark has a fixed track so a long word can never push
+    it off the row on a narrow phone.
+  */
+  .hero__brand {
+    display: grid;
+    grid-template-columns: minmax(0, auto) var(--hero-mark);
+    justify-content: start;
+    align-items: end;
+    column-gap: var(--s-3);
+    /* About the height of one line of the display title: 64px on a phone,
+       up to 192px on a wide screen. */
+    --hero-mark: clamp(4rem, 1rem + 14vw, 12rem);
+  }
+
+  .hero__brand :global(.hero__mark) {
+    width: var(--hero-mark);
+    height: var(--hero-mark);
+    /*
+      Put the bottom of the rings on the baseline of "Labs". Two offsets:
+      the baseline sits 0.088em above the bottom of the title's last line
+      box (measured in Geist at the 0.88 line height), and the rings end
+      27/120 of the way up from the bottom of the drawing. The em here is
+      the display size, set below.
+    */
+    margin-bottom: calc(0.088em - var(--hero-mark) * 0.225);
+    font-size: var(--text-display);
+  }
+
+  /* The display size is the design: two stacked words, flush left, in the
+     wordmark face so the home title and the logo are one typeface. */
   .hero__title {
+    font-family: var(--font-brand);
+    font-weight: 500;
     font-size: var(--text-display);
     line-height: 0.88;
     letter-spacing: -0.045em;
@@ -148,7 +188,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       padding-block: var(--s-12) var(--s-12);
     }
 
-    .hero__title {
+    .hero__brand {
       grid-column: 1 / -1;
     }
 

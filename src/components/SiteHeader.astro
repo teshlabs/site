@@ -1,6 +1,6 @@
 ---
 /*
-  Wordmark, four links and the theme toggle. No menu button: with only four
+  Logo lockup, four links and the theme toggle. No menu button: with only four
   destinations the links stay visible on a phone. The one script on the page
   is the theme toggle, below.
 */
@@ -9,6 +9,8 @@ interface Props {
   pathname: string;
 }
 const { pathname } = Astro.props;
+
+import Logo from './Logo.astro';
 
 const links = [
   { href: '/vision/', label: 'Vision' },
@@ -24,7 +26,9 @@ const isCurrent = (href: string) => pathname.startsWith(href);
 <header class="site-header">
   <div class="wrap site-header__bar">
     <a class="site-header__mark" href="/" aria-current={pathname === '/' ? 'page' : undefined}>
-      Tesh Labs
+      <!-- Decorative here: the visible words already give the link its name. -->
+      <Logo size="1.75rem" weight={9} />
+      <span>Tesh Labs</span>
     </a>
     <nav aria-label="Primary">
       <ul class="site-header__links">
@@ -84,9 +88,13 @@ const isCurrent = (href: string) => pathname.startsWith(href);
   .site-header__mark {
     grid-area: mark;
     justify-self: start;
-    font-weight: 600;
+    gap: var(--s-1);
+    /* Same face, weight and tracking as the exported logo lockup, so the
+       header reads as the logo rather than a heading next to an icon. */
+    font-family: var(--font-brand);
+    font-weight: 500;
+    letter-spacing: -0.03em;
     text-decoration: none;
-    letter-spacing: -0.01em;
     /* 48px tall hit area, wider than the text so it is easy to tap. */
     display: inline-flex;
     align-items: center;

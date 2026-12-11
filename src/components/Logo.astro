@@ -1,0 +1,55 @@
+---
+/*
+  The Tesh Labs mark: two rings, one for each ear, and the amber lens where
+  they overlap, which is the sound image the brain builds between them.
+
+  The rings take currentColor so the mark follows the theme. The lens is the
+  brand amber in both themes: it is part of the logo, not the interactive
+  accent, so it does not change on hover and is not darkened for light mode.
+*/
+interface Props {
+  /** Rendered width and height, any CSS length. */
+  size?: string;
+  /**
+   * Ring stroke in the 120-unit drawing. Small sizes need a heavier stroke
+   * or the rings thin out to a hairline: 6 suits 96px and up, 9 suits icons.
+   */
+  weight?: number;
+  /** Accessible name. Leave unset when visible text already names the brand. */
+  label?: string;
+  class?: string;
+}
+
+const { size = '2rem', weight = 6, label, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['logo', className]}
+  viewBox="0 0 120 120"
+  width={size}
+  height={size}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  <circle cx="46" cy="60" r="30" fill="none" stroke="currentColor" stroke-width={weight}></circle>
+  <circle cx="74" cy="60" r="30" fill="none" stroke="currentColor" stroke-width={weight}></circle>
+  <!-- The lens is drawn last so it sits over the inner halves of both rings,
+       which keeps its edge crisp instead of crossed by two strokes. -->
+  <path class="logo__lens" d="M60 33.5 A30 30 0 0 1 60 86.5 A30 30 0 0 1 60 33.5 Z"></path>
+</svg>
+
+<style>
+  .logo {
+    display: block;
+    flex: none;
+    /* Width and height attributes can be overridden by CSS sizing on the
+       caller; this keeps the mark square whatever they set. */
+    aspect-ratio: 1;
+  }
+
+  .logo__lens {
+    fill: var(--brand-amber);
+  }
+</style>
