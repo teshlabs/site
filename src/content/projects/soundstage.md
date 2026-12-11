@@ -1,6 +1,6 @@
 ---
 title: SoundStage
-order: 1
+order: 2
 status: in-progress
 summary: "A spatial audio renderer that works on any song and any phone, without Dolby hardware."
 links:
