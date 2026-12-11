@@ -1,7 +1,12 @@
 // Cloudflare Workers config. The site is fully static, so the Worker only
 // serves the built files in dist/.
 {
-  "name": "teshlabs",
+  // The Worker name becomes the first part of the workers.dev address
+  // (<name>.<account subdomain>.workers.dev). With the account subdomain set
+  // to "teshlabs", "www" gives www.teshlabs.workers.dev instead of repeating
+  // the brand twice. It must match the Worker's name in the Cloudflare
+  // dashboard, or Workers Builds refuses to deploy.
+  "name": "www",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
