@@ -19,7 +19,8 @@ const projects = defineCollection({
     // Unset means "not decided yet" and renders as a TODO marker.
     // "coming-soon" is for an announced product still in build: unlike
     // "in-progress" it has no public demo or code to link to yet.
-    status: z.enum(['concept', 'in-progress', 'coming-soon', 'released', 'archived']).optional(),
+    // "field-testing" is for a working product that testers are trying.
+    status: z.enum(['concept', 'in-progress', 'coming-soon', 'field-testing', 'released', 'archived']).optional(),
     // One-line description for index lists. Unset renders as a TODO marker.
     summary: z.string().optional(),
     // Optional outbound links, shown on the project page in this order.

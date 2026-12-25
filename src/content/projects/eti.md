@@ -1,7 +1,7 @@
 ---
 title: Etí
 order: 1
-status: coming-soon
+status: field-testing
 summary: "A sound engineer in your pocket. Etí listens to the room through your phone and tells you what to change on the desk."
 ---
 
@@ -11,4 +11,4 @@ Etí listens for them. Hold a phone up in the room during soundcheck or the serv
 
 It keeps listening through the whole service. Feedback shows on a meter while it builds, not after it rings out. Each hall gets its own saved setup with its own inputs, so the advice fits the band in front of it. Nothing plugs into the mixing desk, so Etí works the same on an analog desk with hand-turned knobs as on a digital one.
 
-Etí is Yoruba for ear. It is in build now and coming soon.
+Etí is Yoruba for ear. It is in field testing now.
