@@ -16,3 +16,5 @@
   X-Robots-Tag: noindex
 /eti-pitch/*
   X-Robots-Tag: noindex
+/projects/eti/technical/*
+  X-Robots-Tag: noindex
