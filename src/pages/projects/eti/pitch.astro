@@ -1,0 +1,57 @@
+---
+/*
+  Eti pitch deck, for grant and accelerator forms that ask for a link. Slides
+  are images so they look the same on every device; the alt text carries the
+  words for screen readers. Not linked from the navigation on purpose.
+*/
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const slides = [
+  "Tesh Labs · Lagos, Nigeria Etí A sound engineer’s ear for church and event hall volunteers. It listens to the room and says what to change on the mixer. Daniel Omotesho, Founder · eti.teshlabs.workers.dev",
+  "The problem Volunteers can hear it’s wrong, but not what to change What is it? Muddy bass, buried vocals, harshness and ringing are easy to hear and hard to name. Where is it? The mixer shows signals. The congregation hears the room, which can sound very different. What do I turn? Every mixer is different. The wrong knob can make things worse, in the middle of a service. Experienced engineers also cannot stand in every seat while operating the desk. Etí gives them a second pair of ears.",
+  "The solution A phone in the seats, one clear instruction at a time Listens where the congregation sits Picks the one thing most worth changing, with feedback always first Words the fix for that church’s own mixer: channel, control and how far Listens again and says whether it helped Works on the phone, with no cable to the mixer and no internet needed Etí is Yoruba for “ear”. Screen shows sample data.",
+  "How it works Listen, measure, decide, check 1 Measure Level, tone, low end, feedback risk and speech clarity, using signal processing tested against known signals. 2 Recognise A small model on the phone detects which sounds are playing. 3 Decide A reviewed bank of 50 sound problems sets what each one looks like and how to fix it. 4 Check Etí listens again after the change. If nothing improved, it offers the next step. Audio is processed on the phone. No sound is recorded or sent anywhere.",
+  "The product Built and running on Android and the web Screens show sample data. 30 mixer profiles, including Behringer, Midas, Allen & Heath, Yamaha and generic analog and digital.",
+  "Technology What we built and what we build on Developed at Tesh Labs Audio measurement engine and feedback detection Decision engine and sound problem bank Mixer profiles and instruction wording Instrument recognition head and training data pipeline The Android and web app Third party EfficientAT and YAMNet audio models ONNX Runtime Web Svelte, Capacitor and Cloudflare CC0 and CC BY audio for training The instrument model is trained on 88.6 hours of simulated church audio: songs played through simulated speakers, rooms, a phone microphone and a congregation.",
+  "Evidence so far · internal tests What we have measured, and what we haven’t 0 of 57 written sound situations produced unsafe advice. 1,679 automated tests passing. 9 sounds named at 80% precision or better on 13.2 hours of held-out audio, including drums, double bass, shekere and speech. Still to prove Etí has not yet been measured on a real phone in a real church. Talking drum, horns and most strings are not yet reliable. Band balance is off by default until checked with a live band. Sound engineers have been invited to test.",
+  "Why Etí From readings to an instruction Option today What it gives What is left to the operator Sound level and spectrum apps Numbers and graphs Work out the problem and the fix Automatic mixing tools Changes to the signal, usually needing the right hardware Judge how it sounds in the room Hiring or training an engineer Skilled judgement Cost, availability and time to learn Etí One fix, worded for this mixer, then a check Make the change, using their own ears Etí assists the person at the mixer. It does not replace a sound engineer.",
+  "Market · estimates Starting with churches in Lagos 100,000+ churches in Nigeria, from unofficial estimates. 30,000 reachable churches if 30% use live sound and a smartphone. This is our assumption. ₦720m a year if all 30,000 paid ₦24,000. This is the size of the market, not a forecast. Also: event halls, sound hire companies, studios and audio training schools. Then other African countries with similar sound challenges.",
+  "Business model · proposed Free to start, paid in naira Free tier Lets a church try Etí and trust it before paying. Paid plan ₦2,000 a month, for fuller features. Price to be tested with users. Reaching users Church demonstrations, user workshops, sound equipment sellers, hire companies and training schools. Current stage: pre-revenue. Target: 100 paying users by month 12, about ₦200,000 a month.",
+  "Next 12 months · targets From testing to first paying users Months Technical Commercial 1–3 Test on real phones in real churches and compare with engineers Register the business 4–6 10 venues, 20 operators; better vocals, keys, guitar and talking drum Church demonstrations and user workshops 7–9 Validate band balance; public Android release Test pricing and paid plans 10–12 Accuracy report; iPhone beta 100 paying users; distribution partners",
+  "Funding needed ₦11.5 million over 12 months Use of funds Amount Development laptop, MacBook Pro M4 Pro ₦4.03m Software, model training and hosting ₦3.42m Test phones, mixer, measurement mic and cables ₦1.53m Field testing ₦0.90m Marketing and demonstrations ₦0.70m Registration and store fees ₦0.35m Contingency ₦0.57m No external funding raised to date.",
+  "Founder Daniel Omotesho Lives the problem Mixes church services live. Music producer, mixing and mastering engineer. Builds the product Audio DSP and software. Electrical and Electronics Engineering student at the University of Lagos. Also built a spatial mixer, SoundStage and Masked. Gaps to fill Business and marketing, acoustics research, and machine listening mentorship.",
+  "What we ask of GETAccelerated Help us prove Etí in real rooms Pilot access to churches and halls Research mentorship in acoustics and machine listening Computing resources for model training Support with pricing, distribution and follow-on funding Try Etí: eti.teshlabs.workers.dev"
+];
+---
+
+<BaseLayout title="Etí pitch deck">
+  <div class="deck">
+    <h1>Etí pitch deck</h1>
+    <p><a href="/eti-pitch/eti-pitch-deck.pdf">Download as PDF</a></p>
+    {
+      slides.map((alt, i) => (
+        <img
+          src={`/eti-pitch/${String(i + 1).padStart(2, '0')}.jpg`}
+          alt={alt}
+          width="1920"
+          height="1080"
+          loading={i < 2 ? 'eager' : 'lazy'}
+        />
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .deck {
+    width: min(100% - 2 * var(--s-3), 72rem);
+    margin: var(--s-5) auto;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: var(--s-3);
+    border: 1px solid currentColor;
+  }
+</style>
