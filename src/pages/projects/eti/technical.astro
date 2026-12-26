@@ -1,0 +1,65 @@
+---
+/*
+  Non-confidential technical overview of Eti, for application forms that ask
+  for a link. Describes what the system does and what has been measured, and
+  deliberately leaves out thresholds, model details and the problem bank.
+*/
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Etí technical overview">
+  <div class="wrap doc">
+    <h1>Etí: technical overview</h1>
+    <p class="label">Non-confidential. Tesh Labs, Lagos. December 2026.</p>
+    <div class="prose">
+      <h2>Purpose</h2>
+      <p>Etí helps the person at a church or event hall mixer decide what to change. A phone placed among the seats listens to the room, identifies the most important sound problem, gives one instruction for that venue's mixer and then listens again.</p>
+
+      <h2>System flow</h2>
+      <ol>
+        <li>The phone microphone captures the sound in the room.</li>
+        <li>Signal processing measures level, tonal balance, low-end build-up, feedback risk and speech clarity.</li>
+        <li>An on-device model recognises which sounds are playing.</li>
+        <li>A decision engine compares these readings with a reviewed set of 50 sound problems and ranks them, with feedback first.</li>
+        <li>The instruction is worded for the venue's mixer. There are 30 mixer profiles.</li>
+        <li>Etí listens again and reports whether the change helped.</li>
+      </ol>
+
+      <h2>Platform</h2>
+      <p>Android app and web app. Processing happens on the phone, with no cable to the mixer. Audio is not recorded or sent to a server.</p>
+
+      <h2>Third-party components</h2>
+      <p>EfficientAT and YAMNet audio models, ONNX Runtime Web, Svelte, Capacitor and Cloudflare. Shipped model weights are trained only on CC0 and CC BY audio. The measurement engine, decision engine, problem set, mixer profiles, recognition head, training data pipeline and app are developed at Tesh Labs.</p>
+
+      <h2>Internal test results</h2>
+      <ul>
+        <li>57 written sound situations: no unsafe recommendations.</li>
+        <li>1,679 automated tests passing.</li>
+        <li>9 sounds recognised at 80% precision or better on 13.2 hours of held-out audio.</li>
+        <li>Band balance median error in a simulated hall: keys 2.8 dB, bass 1.8 dB, drums 2.0 dB.</li>
+      </ul>
+
+      <h2>Current limits</h2>
+      <ul>
+        <li>Not yet measured on a real phone in a real church.</li>
+        <li>Talking drum, horns and most strings are not yet recognised reliably.</li>
+        <li>Band balance advice is off by default until validated with a live band.</li>
+        <li>Etí is not a certified sound level meter.</li>
+      </ul>
+
+      <h2>Next stage</h2>
+      <p>Field testing in churches and halls, comparison with experienced sound engineers, and better instrument recognition.</p>
+
+      <p><a href="https://eti.teshlabs.workers.dev">Open Etí</a> or see the <a href="/projects/eti/pitch/">pitch deck</a>.</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .doc {
+    padding-block: var(--s-6) var(--s-8);
+  }
+  .doc h2 {
+    margin-top: var(--s-4);
+  }
+</style>
