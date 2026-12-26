@@ -1,0 +1,335 @@
+---
+/*
+  Etí's product page. It has its own file, not the shared [id].astro template,
+  because it carries what no other project has yet: a download, a live app,
+  screenshots and install steps. The title, status and one-line summary still
+  come from the content entry, so this page and the project lists cannot
+  disagree. Astro serves a static route ahead of the dynamic one.
+
+  Every claim here was checked against the app's code or the running app.
+  Change the page when the app changes.
+*/
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import { contact } from '../../data/site';
+
+import fixDigital from '../../assets/eti/fix-digital.webp';
+import fixAnalog from '../../assets/eti/fix-analog.webp';
+import feedback from '../../assets/eti/feedback.webp';
+import stage from '../../assets/eti/stage.webp';
+import mixer from '../../assets/eti/mixer.webp';
+import roomCheck from '../../assets/eti/room-check.webp';
+import showMeWhere from '../../assets/eti/show-me-where.webp';
+import report from '../../assets/eti/report.webp';
+
+const entry = await getEntry('projects', 'eti');
+if (!entry) throw new Error('src/content/projects/eti.md is missing');
+const { title, summary, order, status } = entry.data;
+const ref = String(order).padStart(2, '0');
+
+const appUrl = 'https://eti.teshlabs.workers.dev';
+// The app's own host streams the current APK from the eti repository's standing
+// release. The address never changes between builds, needs no sign-in, and the
+// visitor is not sent to a GitHub page to find the right file.
+const apkUrl = `${appUrl}/download/eti.apk`;
+
+// A prefilled subject and prompts, so a report arrives with the details needed
+// to reproduce it. encodeURIComponent, not URLSearchParams: mail apps show the
+// plus signs the latter writes for spaces.
+const feedbackBody = [
+  'Phone and Android or browser version:',
+  'Mixer:',
+  'What Etí said:',
+  'What you heard in the room:',
+].join('\n\n');
+const feedbackHref = `mailto:${contact.email}?subject=${encodeURIComponent('Etí testing')}&body=${encodeURIComponent(feedbackBody)}`;
+
+// Captured from the app itself at 390 x 844, saved at twice that size. The
+// instruction and the feedback warning lead: they are what Etí is for, and
+// only the first one or two screens show on a phone before swiping.
+const screens = [
+  { img: fixAnalog, alt: 'Card saying reduce the keyboard a little: channel 8, minus 2 dB on the fader.', caption: 'On an analog desk: one move, on the fader.' },
+  { img: feedback, alt: 'Red feedback warning at 2.5 kHz saying turn down the main voice now.', caption: 'Feedback takes over the whole screen.' },
+  { img: fixDigital, alt: 'Card saying cut some low mids on the keyboard: channel 8, minus 3 dB on the EQ around 300 Hz.', caption: 'On a digital desk: the same problem, on the EQ.' },
+  { img: showMeWhere, alt: 'Explanation titled the sound is muddy, with steps for finding the fader on a Behringer Xenyx.', caption: 'Show me where: the steps on your desk.' },
+  { img: report, alt: 'Service report with the fixes tried and a list for next Sunday.', caption: 'A report when the service ends.' },
+  { img: stage, alt: 'Setup screen asking what is on your stage, with voices and instruments to tap.', caption: 'Say what is on stage.' },
+  { img: mixer, alt: 'Mixer screen listing analog mixer models, with Behringer Xenyx selected.', caption: 'Pick the mixer you have.' },
+  { img: roomCheck, alt: 'Room check screen showing where to stand in the hall to check the phone.', caption: 'Check the room from the seats.' },
+];
+---
+
+<BaseLayout title={title} description={summary}>
+  <div class="wrap">
+    <header class="page-head">
+      <nav aria-label="Breadcrumb" class="label">
+        <a href="/projects/">Projects</a>
+      </nav>
+      <h1>{title}</h1>
+      <p class="summary">{summary}</p>
+      <dl class="meta measure">
+        <div>
+          <dt class="label">REF</dt>
+          <dd>{ref}</dd>
+        </div>
+        <div>
+          <dt class="label">STATUS</dt>
+          <dd>{status?.replace('-', ' ')}</dd>
+        </div>
+      </dl>
+      <ul class="actions">
+        <li><a class="action action--primary" href={apkUrl}>Download Android APK</a></li>
+        <li><a class="action" href={appUrl}>Try it in Chrome</a></li>
+      </ul>
+      <p class="note">No account needed: choose "Continue without an account".</p>
+    </header>
+
+    <Section number="01" title="The problem" id="problem">
+      <div class="prose">
+        <p>Most churches and event halls run sound with volunteers. They care about getting it right, but nobody has trained them to hear what an engineer hears. A mix that sounds fine from behind the desk can be muddy, harsh or close to feedback everywhere else in the room.</p>
+        <p>Etí is for the person at the mixer. It listens from where the congregation sits and turns what it hears into one plain instruction at a time, naming the channel and the control to move.</p>
+      </div>
+    </Section>
+
+    <Section number="02" title="How to use it" id="use">
+      <ol class="steps measure">
+        <li>Open Etí and name your venue.</li>
+        <li>Tap what is on your stage: voices, drums, keys, strings, talking drum and the rest.</li>
+        <li>Pick your mixer and check which channel is which.</li>
+        <li>Put the phone where people sit, about two thirds of the way back, at head height, with the microphone facing the stage.</li>
+        <li>Check the room. Etí tests the phone, then measures how the hall rings using test tones played through your speakers from a second device at the mixer. The tones are loud, so warn anyone in the hall. You can skip this step.</li>
+        <li>Tap "Start listening". When an instruction appears, make the change and tap "I did it". Etí listens again and tells you what happened.</li>
+        <li>End the service to get a report with things to try next time.</li>
+      </ol>
+      <p class="aside measure">For sound levels in dB, calibrate the phone once against a sound level meter app. Everything else works without it.</p>
+    </Section>
+
+    <Section number="03" title="What it does today" id="today">
+      <ul class="facts measure">
+        <li><strong>Works with analog and digital desks.</strong> Nothing plugs into the mixer. Profiles cover Behringer, Midas, Allen &amp; Heath, Yamaha, Soundcraft, Mackie and PreSonus desks, and a desk that is not listed can be described by answering four questions.</li>
+        <li><strong>Warns about feedback,</strong> with the frequency and what to turn down.</li>
+        <li><strong>Picks out tone problems</strong> such as boomy, muddy, harsh or dull sound, and says which control to move and by how much.</li>
+        <li><strong>Names instruments it hears</strong> and follows the part of the service, such as praise, worship, prayer or speaking.</li>
+        <li><strong>Watches the voice,</strong> so you know whether people in the seats should be able to follow the words.</li>
+        <li><strong>Explains itself.</strong> "Show me where" walks through the change on your desk, and "That's wrong" records that the advice did not fit.</li>
+        <li><strong>Reports on the service,</strong> to share or save as a PDF.</li>
+        <li><strong>Keeps listening with the screen off</strong> in the Android app.</li>
+      </ul>
+    </Section>
+
+    <Section number="04" title="How it works" id="how">
+      <div class="prose">
+        <p>Etí reads the phone's microphone with the usual call processing switched off, so it hears the room as it is. Several times a second it measures the tone across low, middle and high, how much the words stand out, and whether any single pitch is starting to ring.</p>
+        <p>A small recognition model on the phone works out what is playing. Etí then checks those readings against a written list of common live sound problems, chooses the one that matters most and words the fix for your mixer. Feedback always comes first. Slower problems have to last a few seconds, so one drum fill does not set it off.</p>
+        <p>After you make a change it listens again and compares. The sound is analysed on the phone and is never uploaded.</p>
+      </div>
+    </Section>
+
+    <Section number="05" title="Screens" id="screens">
+      <p class="aside measure">Captured from the running app as it listened to test audio. Tap a screen to see it full size.</p>
+      <!-- Focusable so the strip can be scrolled with the arrow keys as well as by swiping. -->
+      <ul class="screens" tabindex="0" aria-label="Screenshots of Etí">
+        {
+          screens.map((screen) => (
+            <li>
+              <figure>
+                <a href={screen.img.src}>
+                  <img
+                    src={screen.img.src}
+                    width={screen.img.width}
+                    height={screen.img.height}
+                    alt={screen.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>{screen.caption}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
+
+    <Section number="06" title="Install on Android" id="install">
+      <ol class="steps measure">
+        <li>On the phone, tap <a href={apkUrl}>Download Android APK</a>. It is about 90 MB and needs Android 7 or newer.</li>
+        <li>Open the downloaded file. Because it does not come from the Play Store, Android asks you to allow installs from your browser. Allow it, then tap "Install".</li>
+        <li>Open Etí. When you start listening or check the phone, allow the microphone. Choose "While using the app".</li>
+        <li>Allow notifications if asked, so Etí can show that it is listening.</li>
+      </ol>
+      <div class="prose aside">
+        <p>If you refused the microphone by mistake, open the phone's Settings, then Apps, Etí, Permissions, and turn Microphone on. In Chrome, open the controls beside the address bar and allow the microphone for the page.</p>
+        <p>You install once. The app fetches newer versions when you open it and switches to them the next time.</p>
+      </div>
+    </Section>
+
+    <Section number="07" title="Send feedback" id="feedback">
+      <div class="prose">
+        <p>If you are testing Etí, tell us where it was right and where it was wrong. Say which phone and mixer you used, what Etí told you and what you heard in the room.</p>
+        <p><a class="action action--primary action--single" href={feedbackHref}>Email your feedback</a></p>
+        <p>Or write to {contact.email}.</p>
+        <p>In the app, "Settings" also has "Share what was wrong", which sends the advice you marked as wrong.</p>
+      </div>
+    </Section>
+  </div>
+</BaseLayout>
+
+<style>
+  .summary {
+    max-width: 36rem;
+    font-size: var(--text-h3);
+    line-height: var(--s-4);
+  }
+
+  /* The two ways in. Square blocks on a hairline, stacked full width on a
+     phone so each is an easy target, side by side from 30rem. Accent only on
+     hover and focus, as everywhere else on the site. */
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    max-width: 32rem;
+  }
+
+  .action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--s-6);
+    padding: var(--s-2);
+    border: 1px solid var(--fg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .action--primary {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .action:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .action--primary:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  @media (min-width: 30rem) {
+    .actions {
+      flex-direction: row;
+    }
+
+    .actions li {
+      flex: 1;
+    }
+  }
+
+  .action--single {
+    max-width: 16rem;
+  }
+
+  .note,
+  .aside {
+    color: var(--fg-dim);
+  }
+
+  .steps + .aside {
+    margin-top: var(--s-3);
+  }
+
+  /* Numbered steps in the mono voice of the section numbers. */
+  .steps {
+    counter-reset: step;
+  }
+
+  .steps li,
+  .facts li {
+    padding-block: var(--s-2);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* The number hangs in padding, not in a grid column: a grid would break a
+     step that contains a link into separate cells. */
+  .steps li {
+    position: relative;
+    counter-increment: step;
+    padding-left: var(--s-5);
+  }
+
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-body);
+    color: var(--fg-dim);
+  }
+
+  .steps li:first-child,
+  .facts li:first-child {
+    border-top: 0;
+  }
+
+  .facts strong {
+    font-weight: 600;
+  }
+
+  /*
+    A sideways strip: eight tall phone screens stacked would bury the install
+    steps under them on a phone. Part of the next screen stays in view to show
+    there is more. Native scrolling with snap points, no script.
+  */
+  /* A grid item is at least as wide as its content unless told otherwise,
+     and the strip's content is eight screens wide. */
+  :global(#screens .section__body) {
+    min-width: 0;
+  }
+
+  .screens {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 17rem);
+    align-items: start;
+    gap: var(--s-2);
+    margin-top: var(--s-3);
+    padding-bottom: var(--s-2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .screens li {
+    scroll-snap-align: start;
+  }
+
+  /* With room for four across, show all eight at once: a mouse has no swipe. */
+  @media (min-width: 48rem) {
+    .screens {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      row-gap: var(--s-4);
+      overflow-x: visible;
+    }
+  }
+
+  /* The app's light screens need an edge against the light page. */
+  .screens img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule-strong);
+  }
+
+  .screens a {
+    display: block;
+  }
+
+  .screens figcaption {
+    margin-top: var(--s-1);
+    color: var(--fg-dim);
+  }
+</style>
