@@ -3,9 +3,11 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Todo from '../../components/Todo.astro';
 
-// One static page per markdown file in src/content/projects/.
+// One static page per markdown file in src/content/projects/, except the
+// projects that have a page of their own in this folder. Generating them here
+// too would make two routes claim the same address.
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
+  const projects = (await getCollection('projects')).filter((entry) => entry.id !== 'eti');
   return projects.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 }
 
