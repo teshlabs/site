@@ -18,3 +18,5 @@
   X-Robots-Tag: noindex
 /projects/eti/technical/*
   X-Robots-Tag: noindex
+/projects/eti/evidence/*
+  X-Robots-Tag: noindex

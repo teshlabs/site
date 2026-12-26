@@ -1,0 +1,40 @@
+---
+/*
+  Prototype screens and internal test results for application forms. The
+  screens come from the app's own fixtures, so the page says they are sample
+  data and does not present anything as field validation.
+*/
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Etí prototype and test evidence">
+  <div class="wrap doc">
+    <h1>Etí: prototype and test evidence</h1>
+    <p class="label">Tesh Labs, Lagos. December 2026. Internal tests; no independent validation yet.</p>
+
+    <h2>Prototype screens</h2>
+    <p>Screens from the working app, shown with sample data: room check, fix instruction, feedback warning, follow-up check and service report.</p>
+    <a href="/eti-evidence/screens.png">
+      <img src="/eti-evidence/screens.png" width="2360" height="990" alt="Five Etí screens: room check, an instruction to bring the keyboard down on channel 7, a feedback warning at 2.5 kHz, a confirmation that the change helped, and a service report" />
+    </a>
+
+    <h2>Test results</h2>
+    <ul>
+      <li>57 written sound situations: no unsafe recommendations.</li>
+      <li>1,679 automated tests passing across the signal processing, decision, mixer, model and app code.</li>
+      <li>Instrument recognition on a 13.2-hour held-out test set: kick, snare, hi-hat, drum kit, double bass, harmonica, maracas, shekere and speech named at 80% precision or better.</li>
+      <li>Band balance median error, real solo recordings mixed at known levels in a simulated hall: keys 2.8 dB, bass 1.8 dB, drums 2.0 dB.</li>
+    </ul>
+
+    <h2>Not yet validated</h2>
+    <p>Etí has not been measured on a real phone in a real church. Talking drum, horns and most strings are not yet recognised reliably.</p>
+
+    <p><a href="https://eti.teshlabs.workers.dev">Open the prototype</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .doc { padding-block: var(--s-6) var(--s-8); }
+  .doc h2 { margin-top: var(--s-4); }
+  img { display: block; width: 100%; height: auto; margin-top: var(--s-2); }
+</style>
