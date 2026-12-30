@@ -1,0 +1,392 @@
+---
+/*
+  Download page for Spatial Lab. Facts and screenshots come from the
+  teshlabs/spatial-lab repository; when the app changes, check them there.
+*/
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import stage from '../assets/spatial-lab/stage.jpg';
+import stageAbove from '../assets/spatial-lab/stage-above.jpg';
+import session from '../assets/spatial-lab/session.jpg';
+import desk from '../assets/spatial-lab/console.jpg';
+import rack from '../assets/spatial-lab/rack.jpg';
+import render from '../assets/spatial-lab/render.jpg';
+
+const web = 'https://teshlabs.github.io/spatial-lab/';
+// The same file android.html offers. Each release replaces it under the same
+// name, so this link needs no change when a new version ships.
+const apk = `${web}spatial-lab.apk`;
+const repo = 'https://github.com/teshlabs/spatial-lab';
+const guide = `${repo}/blob/main/docs/guide.md`;
+
+const screens = [
+  {
+    src: session,
+    alt: 'Timeline with named sections, a track for each sound, and movement lines drawn over the waveforms',
+    caption: 'Session. The song in time, with sections, clips and movement.',
+  },
+  {
+    src: desk,
+    alt: 'Mixing desk with a fader, meter, position dial and effect slots for each sound and group',
+    caption: 'Console. A strip for each sound and group.',
+  },
+  {
+    src: rack,
+    alt: 'Effect rack with sixteen effects, including compressors, equalisers, tape, delay and reverb',
+    caption: 'Rack. The effects, each with its own face.',
+  },
+  {
+    src: stageAbove,
+    alt: 'Plan view of thirty-two numbered sounds placed around the listener at distances up to three metres',
+    caption: 'Stage from above. Where everything sits around the listener.',
+  },
+  {
+    src: render,
+    alt: 'Render window listing binaural, stereo, ADM BWF, speaker, stem, session and decision files',
+    caption: 'Render. The files a song can be saved as.',
+  },
+];
+
+const features = [
+  ['Bring your stems', 'WAV, FLAC, MP3 and M4A, up to 128 sounds in a song. ADM BWF masters, surround and ambisonic files, and DAWproject and AAF mixes open too, with a list of anything that did not come across.'],
+  ['Place and move', 'Put each sound around, above or below the listener. Send it along ready pans and shapes, a path you draw, or a movement you record while the song plays.'],
+  ['Record and edit', 'Record from a microphone or instrument. Trim, cut, fade, reverse, pitch and stretch clips without altering the recordings.'],
+  ['Mix', 'A desk with groups, returns, automation, a patch bay and a true-peak limiter, with equalisers, compressors, saturation, delay and reverb.'],
+  ['Hear the room', 'Ten rooms, from a car and a bedroom to a concert hall and a cathedral. Those last two were measured in real buildings.'],
+  ['Check the mix', 'Compare with stereo at matched loudness, listen against reference tracks, and run blind tests.'],
+  ['Render', 'Binaural and stereo for headphones and release, ADM BWF, IAMF, ambisonics, speaker layouts up to 22.2, and stems. All at 48 kHz.'],
+];
+---
+
+<BaseLayout
+  title="Spatial Lab"
+  description="Spatial Lab is a spatial audio workstation for Android and the browser. Place stems around the listener, mix them and render for headphones, speakers or delivery."
+>
+  <div class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="label">Spatial audio workstation / Android and browser</p>
+      <h1 id="page-title">Spatial Lab</h1>
+      <p class="intro__lead">
+        Take the separate parts of a song, put each one somewhere around your head, mix them, and
+        render the result for headphones, speakers or delivery.
+      </p>
+      <div class="actions">
+        <a class="action action--main" href={apk}>
+          <span class="action__name">Download for Android</span>
+          <span class="label action__meta" data-apk-meta>APK file, Android 10 or later</span>
+        </a>
+        <a class="action" href={web}>
+          <span class="action__name">Open in browser</span>
+          <span class="label action__meta">Nothing to install</span>
+        </a>
+      </div>
+      <p class="intro__more"><a href="#install">How to install the Android app</a></p>
+    </section>
+
+    <figure class="shot shot--lead">
+      <a href={stage.src}>
+        <Picture
+          src={stage}
+          formats={['avif', 'webp']}
+          widths={[480, 800, 1200, 1920]}
+          sizes="(min-width: 75rem) 75rem, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          alt="Thirty-two instruments and voices shown as numbered spheres placed in a wireframe room around a listener"
+        />
+      </a>
+      <figcaption>
+        <span class="label">FIG. 01</span>
+        <span>Stage. The demo song, with every sound placed in a room. Tap any screen to see it full size.</span>
+      </figcaption>
+    </figure>
+
+    <Section number="01" title="What it is" id="what">
+      <div class="prose">
+        <p>
+          Most music arrives as two channels, left and right. Spatial Lab lets you work in three
+          dimensions: a vocal in front, a choir behind, a shaker circling overhead.
+        </p>
+        <p>
+          It is built for a phone held sideways and also works in a desktop browser. Playback and export
+          run on the same engine code.
+        </p>
+        <p>
+          The demo song has thirty-two sounds, so you can try it before you have stems of your own.
+        </p>
+      </div>
+    </Section>
+
+    <Section number="02" title="Features" id="features">
+      <dl class="list">
+        {features.map(([name, text]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+
+    <Section number="03" title="Screens" id="screens">
+      <ul class="shots">
+        {screens.map((screen, i) => (
+          <li>
+            <figure class="shot">
+              <a href={screen.src.src}>
+                <Picture
+                  src={screen.src}
+                  formats={['avif', 'webp']}
+                  widths={[480, 800, 1200, 1920]}
+                  sizes="(min-width: 75rem) 54rem, (min-width: 48rem) 72vw, 100vw"
+                  alt={screen.alt}
+                />
+              </a>
+              <figcaption>
+                <span class="label">FIG. {String(i + 2).padStart(2, '0')}</span>
+                <span>{screen.caption}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section number="04" title="Requirements" id="requirements">
+      <dl class="list">
+        <div>
+          <dt>Android app</dt>
+          <dd>A 64-bit Arm phone with Android 10 or later. The app runs in landscape.</dd>
+        </div>
+        <div>
+          <dt>Browser</dt>
+          <dd>A current browser. It is tested in Chromium, the engine behind Chrome, at phone and desktop sizes.</dd>
+        </div>
+        <div>
+          <dt>Offline</dt>
+          <dd>The Android app works with no network. The browser version does too, after your first visit.</dd>
+        </div>
+        <div>
+          <dt>Listening</dt>
+          <dd>Headphones to hear the 3D mix.</dd>
+        </div>
+      </dl>
+    </Section>
+
+    <Section number="05" title="Install on Android" id="install">
+      <ol class="steps">
+        <li>Tap <a href={apk}>Download for Android</a> on your phone.</li>
+        <li>Open the downloaded file. If Android asks, allow your browser to install unknown apps, then go back.</li>
+        <li>Tap Install. Play Protect may warn that it does not know the developer, because the app is signed with a test key.</li>
+        <li>Plug in wired earphones, open Spatial Lab and tap Play the demo.</li>
+      </ol>
+      <div class="prose after">
+        <p>
+          The app updates itself. On Wi-Fi it downloads a new version on its own; on mobile data it
+          shows the size and waits for you. Android asks once for permission to install updates.
+        </p>
+        <p>
+          If an update will not install over an older copy, remove the old app first. That also
+          removes its songs, so save a session file of any you want to keep.
+        </p>
+      </div>
+    </Section>
+
+    <Section number="06" title="Not yet tested" id="limits">
+      <ul class="steps steps--plain">
+        <li>It has not been measured across a range of phones. Phone check, on the app's first screen, shows what yours can do.</li>
+        <li>ADM files have not been tried with Dolby's tools or a distributor.</li>
+        <li>Speaker renders have been checked by their channels, not by ear on a speaker system.</li>
+        <li>IAMF files have not been tried with players or distributors.</li>
+      </ul>
+    </Section>
+
+    <Section number="07" title="Guide and code" id="links">
+      <ul class="links">
+        <li><a href={guide}>User guide</a></li>
+        <li><a href={repo}>Spatial Lab on GitHub</a></li>
+      </ul>
+      <p class="legal">
+        Dolby, Dolby Atmos and Android are trademarks of their owners. Spatial Lab is not affiliated
+        with or endorsed by them.
+      </p>
+    </Section>
+  </div>
+</BaseLayout>
+
+<script>
+  // The version and size change with every release, so they are read from the
+  // file the app itself uses to find updates. If that fails, the fallback text
+  // stays and the download still works.
+  const meta = document.querySelector('[data-apk-meta]');
+  fetch('https://teshlabs.github.io/spatial-lab/app.json', { cache: 'no-cache' })
+    .then((response) => (response.ok ? response.json() : Promise.reject()))
+    .then((app: { versionCode?: unknown; size?: unknown }) => {
+      if (!meta || typeof app.versionCode !== 'number' || typeof app.size !== 'number') return;
+      meta.textContent = `Version 1.${app.versionCode}, ${(app.size / 1e6).toFixed(0)} MB, Android 10 or later`;
+    })
+    .catch(() => {});
+</script>
+
+<style>
+  .intro {
+    padding-block: var(--s-4);
+  }
+
+  .intro h1 {
+    margin-block: var(--s-2) var(--s-3);
+    font-size: var(--text-title);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .intro__lead {
+    max-width: 30ch;
+    font-size: var(--text-h3);
+    line-height: var(--s-4);
+  }
+
+  .actions {
+    display: grid;
+    gap: var(--s-2);
+    margin-top: var(--s-4);
+  }
+
+  .action {
+    display: grid;
+    gap: var(--s-1);
+    padding: var(--s-2);
+    border: 1px solid var(--fg);
+    text-decoration: none;
+  }
+
+  .action__name {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: var(--s-3);
+  }
+
+  .action__meta {
+    color: inherit;
+  }
+
+  .action--main {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .action:hover,
+  .action:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .action--main:hover,
+  .action--main:focus-visible {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .intro__more {
+    margin-top: var(--s-1);
+  }
+
+  .intro__more a,
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--s-6);
+  }
+
+  /* The screenshots are dark in both themes, so a hairline frames them. */
+  .shot a {
+    display: block;
+    border: 1px solid var(--rule);
+  }
+
+  .shot a:hover {
+    border-color: var(--accent);
+  }
+
+  .shot :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .shot figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-2);
+    margin-top: var(--s-1);
+    color: var(--fg-dim);
+  }
+
+  .shot figcaption .label {
+    flex: none;
+  }
+
+  .shot--lead {
+    padding-bottom: var(--s-6);
+  }
+
+  .shots {
+    display: grid;
+    gap: var(--s-6);
+  }
+
+  .list > div {
+    padding-block: var(--s-2);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .list dt {
+    font-weight: 600;
+  }
+
+  .list dd {
+    max-width: var(--measure);
+    color: var(--fg-dim);
+  }
+
+  .steps {
+    max-width: var(--measure);
+    list-style: decimal;
+    padding-left: var(--s-3);
+  }
+
+  .steps li + li {
+    margin-top: var(--s-2);
+  }
+
+  .steps--plain {
+    list-style: disc;
+  }
+
+  .after {
+    margin-top: var(--s-4);
+    color: var(--fg-dim);
+  }
+
+  .links li {
+    font-size: var(--text-h3);
+  }
+
+  .legal {
+    max-width: var(--measure);
+    margin-top: var(--s-4);
+    color: var(--fg-dim);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+  }
+
+  @media (min-width: 48rem) {
+    .intro {
+      padding-block: var(--s-8) var(--s-6);
+    }
+
+    .actions {
+      grid-template-columns: repeat(2, minmax(0, 20rem));
+    }
+  }
+</style>
